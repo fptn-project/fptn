@@ -71,14 +71,22 @@ Install and need to add to global PATH https://cppcheck.sourceforge.io/
 
 #### Github CI
 
-It needs to run as a service under the current user.
+Build and test jobs run on GitHub's hosted Windows 2022 runner. No self-hosted runner is required.
 
 
 ### Test Build
 
 Clone the project repository and its submodules:
 
-```
+```powershell
+git clone https://github.com/akamsalimzadeh/fptn-akam.git
+cd fptn-akam
 git submodule update --init --recursive
+python -m pip install conan==2.24.0
 conan profile detect --force
+conan install . --output-folder=build --build=missing -o with_gui_client=True --settings build_type=Release -s compiler.cppstd=20
+cmake -S . -B build -G "Visual Studio 17 2022" -DCMAKE_TOOLCHAIN_FILE="build/conan_toolchain.cmake"
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+cmake --build build --config Release --target build-installer
 ```
