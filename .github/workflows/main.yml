@@ -45,7 +45,7 @@ jobs:
         if: github.event_name != 'release'
         run: |
           git config --global --add safe.directory "$env:GITHUB_WORKSPACE"
-          $tag = (git describe --tags --abbrev=0 2>$null)
+          $tag = git tag --sort=-version:refname | Select-Object -First 1
           if (-not $tag) { $tag = "0.0.0" }
           $stamp = (Get-Date).ToUniversalTime().ToString("yyyyMMdd-HHmmss")
           $devVersion = "$tag-dev-$stamp"
