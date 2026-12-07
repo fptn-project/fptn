@@ -27,7 +27,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install conan==2.24.0 cmake-format requests numpy
-          choco install cppcheck --yes --no-progress
+          choco install cppcheck nasm --yes --no-progress
+          refreshenv
+          Add-Content $env:GITHUB_PATH (Split-Path (Get-Command cppcheck).Source)
+          Add-Content $env:GITHUB_PATH (Split-Path (Get-Command nasm).Source)
       - name: Set env
         shell: powershell
         if: github.event_name == 'release'
