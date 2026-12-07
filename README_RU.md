@@ -8,11 +8,7 @@
 [\[Русский\]](README_RU.md)
 
 
-[![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/batchar2/fptn/releases/latest)
-[![Mac OS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0)](https://github.com/batchar2/fptn/releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/batchar2/fptn/releases/latest)
-[![OpenWrt](https://img.shields.io/badge/OpenWrt-8A2BE2?style=for-the-badge&logo=openwrt&logoColor=white)](https://github.com/batchar2/fptn/releases/latest)
-[![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/batchar2/FptnClient-Android/releases/latest)
 [![Build and Test](https://img.shields.io/github/actions/workflow/status/batchar2/fptn/main.yml?style=for-the-badge&logo=github-actions&logoColor=white&label=Build&labelColor=2088FF)](https://github.com/batchar2/fptn/actions/workflows/main.yml)
 [![GitHub All Releases](https://img.shields.io/github/downloads/batchar2/fptn/total.svg?style=for-the-badge&logo=github&logoColor=white&label=Downloads&labelColor=181717)](https://github.com/batchar2/fptn/releases)
 </div>
@@ -56,8 +52,8 @@ FPTN — это VPN-технология, созданная с нуля для 
 
 5. **Кроссплатформенные клиенты**
   - Разработана кроссплатформенная библиотека **`libfptn`**, которая может использоваться на различных операционных системах. Внутри реализованы сетевой протокол FPTN, управление соединением и механизмы передачи данных через VPN-туннель.
-  - **Десктоп:** Windows, macOS, Linux — минималистичный клиент с акцентом на простоту использования.
-  - **Мобильные устройства:** Android, iOS (в разработке).
+  - **Desktop client:** Windows
+
 
 6. **Простая настройка через токен**
   - **Токен** — это специально сгенерированный конфигурационный файл, который содержит все необходимые настройки системы.
@@ -67,7 +63,6 @@ FPTN — это VPN-технология, созданная с нуля для 
 
 ### Демонстрация работы
 
-*🍏🍎Пользователям MacOS рекомендуется ознакомиться с [руководством по установке для macOS](docs/macos/README.md), так как в macOS присутствуют дополнительные меры безопасности, которые могут потребовать особых действий.*
 
 Скачайте клиент FPTN с [веб-сайта](http://batchar2.github.io/fptn/) или [GitHub](https://github.com/batchar2/fptn/releases). После скачивания установите и запустите клиент.
 
@@ -75,7 +70,7 @@ FPTN — это VPN-технология, созданная с нуля для 
 
 Просто нажмите на значок, чтобы открыть контекстное меню.
 
-<img style="max-height: 100px" class="img-center" src="docs/images/macos/ru/client.png" alt="Приложение"/>
+<img style="max-height: 100px" class="img-center" src="docs/images/windows/ru/5_tray.png" alt="Приложение"/>
 
 Перейдите в меню "Настройки", где необходимо добавить токен доступа.
 Получите токен, обратившись к нашему <a target="_blank" href="https://t.me/fptn_bot">Telegram-боту</a>,
@@ -84,15 +79,15 @@ FPTN — это VPN-технология, созданная с нуля для 
 
 Скопируйте токен, нажмите кнопку "Добавить токен", вставьте его в форму и сохраните.
 
-<img style="max-height: 250px" class="img-center" src="docs/images/macos/ru/settings-2.png" alt="Настройки"/>
+<img style="max-height: 250px" class="img-center" src="docs/images/windows/ru/7_load_config.png" alt="Настройки"/>
 
 После этого в списке появятся доступные серверы.
 
-<img style="max-height: 250px" class="img-center" src="docs/images/macos/ru/settings-3.png" alt="Настройки"/>
+<img style="max-height: 250px" class="img-center" src="docs/images/windows/ru/9_save.png" alt="Настройки"/>
 
 Простота использования:
 
-<img style="max-height: 250px" class="img-center" src="docs/images/macos/ru/running-client.png" alt="Настройки"/>
+<img style="max-height: 250px" class="img-center" src="docs/images/windows/ru/10_run.png" alt="Настройки"/>
 
 Вы также можете легко превратить свой Raspberry Pi или Orange Pi в точку доступа WiFi и установить на него клиент FPTN.
 В этом случае все устройства, подключенные к этой WiFi-сети, смогут выходить в интернет, обходя любые ограничения.
@@ -122,92 +117,7 @@ FPTN — это VPN-технология, созданная с нуля для 
 
 
 
-<details>
-  <summary><strong>Установка FPTN на роутер с OpenWrt</strong></summary>
 
-В пакет для роутера входят клиент, сервис автозапуска и страница в веб-интерфейсе. Через VPN идет вся сеть целиком, на телефоны и ноутбуки ставить ничего не нужно.
-
-Поддерживаются две ветки OpenWrt. Они отличаются пакетным менеджером, поэтому отличается и файл:
-
-| Ветка | Пакетный менеджер | Файл |
-|---|---|---|
-| 25.12.x | apk | `.apk` |
-| 24.10.x | opkg | `.ipk` |
-
-Значение имеет не конкретная модель, а архитектура пакетов: один пакет подходит всем устройствам с такой же архитектурой.
-
-| Архитектура пакетов | Цели OpenWrt | Примеры устройств |
-|---|---|---|
-| `aarch64_generic` | armsr/armv8, rockchip/armv8 | виртуальные машины, NanoPi R2S / R4S / R5S |
-| `aarch64_cortex-a53` | mediatek/filogic, qualcommax/ipq807x | Xiaomi AX3000T, Cudy TR3000, Xiaomi AX3600 / AX9000 |
-| `arm_cortex-a7_neon-vfpv4` | ipq40xx | GL.iNet GL-A1300 Slate Plus, GL-B1300, ZyXEL NBG6617 |
-| `x86_64` | x86/64 | мини-ПК, виртуальные машины, Proxmox |
-
-Спросите у роутера, что ему нужно:
-
-```bash
-apk --print-arch
-```
-
-На 24.10:
-
-```bash
-opkg print-architecture
-```
-
-Команда выводит несколько строк, архитектура пакетов — та, у которой самое большое число, например `arch aarch64_cortex-a53 10`.
-
-`aarch64_generic`, `aarch64_cortex-a53` и `aarch64_cortex-a72` — разные архитектуры пакетов, хотя все это 64-битный ARM. Пакет, собранный под другую, менеджер пакетов не поставит: opkg пишет `incompatible with the architectures configured`. Поэтому имя должно совпадать точно.
-
-И ветка, и архитектура есть в имени файла, поэтому возьмите подходящий из [релизов](https://github.com/batchar2/fptn/releases) — например, `fptn-client-0.4.4-openwrt-25.12.x-aarch64_generic.apk`. Как собрать пакет самому, описано в разделе *Сборка под OpenWrt*.
-
-Перенесите пакет на роутер и установите. На 25.12:
-
-```bash
-scp fptn-client-*.apk root@192.168.1.1:/tmp/
-```
-
-```bash
-apk update && apk add --allow-untrusted /tmp/fptn-client-*.apk
-```
-
-На 24.10:
-
-```bash
-scp fptn-client-*.ipk root@192.168.1.1:/tmp/
-```
-
-```bash
-opkg update && opkg install /tmp/fptn-client-*.ipk
-```
-
-Во время установки роутеру нужен работающий интернет: `kmod-tun` и `ip-full` тянутся из репозитория OpenWrt.
-
-Остальное установка настраивает сама: создает зону файрвола, которая заворачивает трафик локальной сети в туннель, включает автозапуск сервиса и перезапускает `rpcd`, чтобы появилась страница в веб-интерфейсе.
-
-Откройте в веб-интерфейсе роутера раздел `VPN` → `FPTN`, вставьте токен доступа из [@fptn_bot](https://t.me/fptn_bot), поставьте галку `Enabled` и нажмите `Save & Apply` — сервис запустится сразу. То же самое из консоли:
-
-```bash
-uci set fptn.config.access_token='<токен>'; uci set fptn.config.enabled='1'; uci commit fptn; /etc/init.d/fptn restart
-```
-
-Если вы администрируете роутер удаленно, впишите свой публичный адрес в `Routing` → `Exclude tunnel networks` (например, `203.0.113.45/32`) **до** подключения. Иначе туннель заберет себе маршрут по умолчанию, ответы вашей сессии уйдут в него, и доступ к роутеру пропадет.
-
-Кнопка `Diagnostics` на странице FPTN проверяет туннель, маршруты, зону файрвола и DNS и показывает, что именно сломано. Полная картина — в системном журнале:
-
-```bash
-logread -e fptn -f
-```
-
-Удаление пакета останавливает клиент и снимает его с автозапуска:
-
-```bash
-apk del fptn-client
-```
-
-На 24.10 то же самое делает `opkg remove fptn-client`.
-
-</details>
 
 
 
@@ -216,207 +126,26 @@ apk del fptn-client
 
 
 <details>
-  <summary><strong>Сборка под Linux, Windows и macOS</strong></summary>
+  <summary><strong>Windows build</strong></summary>
 
-1. Установите требуемые зависимости
-- Для [Windows](deploy/windows/README.md)
-- Для [Ubuntu](deploy/linux/deb/README.md)
-- Для [macOS](deploy/macos/README.md)
+Install the dependencies described in [the Windows setup guide](deploy/windows/README.md), then install Conan 2.24.0:
 
-2. Установите Conan (версия 2.24.0):
-
-```bash
-pip install conan
-```
-
-3. Определите и настройте профиль Conan:
-
-```bash
+```powershell
+python -m pip install conan==2.24.0
 conan profile detect --force
-```
-
-4. Установите зависимости, выполните сборку и установку:
-
-- Linux:
-
-```bash
-conan install . --output-folder=build --build=missing -s compiler.cppstd=17 -o with_gui_client=True --settings build_type=Release -c "tools.build:defines=['QT_NO_INT128']"
-
-cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
-cmake --build . --config Release
-ctest
-```
-
-- macOS:
-
-```bash
-conan install . --output-folder=build --build=missing -s compiler.cppstd=17 -o with_gui_client=True --settings build_type=Release
-
-cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
-cmake --build . --config Release
-ctest
-```
-
-- Windows:
-
-```bash
-conan install . --output-folder=build --build=missing -s compiler.cppstd=17 -o with_gui_client=True --settings build_type=Release
-
-cd build
-cmake .. -G "Visual Studio 17 2022" -DCMAKE_TOOLCHAIN_FILE="conan_toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
-cmake --build . --config Release
-ctest
-```
-
-5. Сборка установщика
-  - Windows
-    
-    ```bash
-    cmake --build . --config Release --target build-installer
-    ```
-    
-  - Ubuntu
-    
-    ```bash
-    cmake --build . --config Release --target build-deb-gui
-    ```
-    
-  - macOS
-  
-    ```bash
-    cmake --build . --target build-pkg
-    ```
-
-</details>
-
-
-
-
-<details>
-  <summary><strong>Сборка под OpenWrt</strong></summary>
-
-Клиент для роутера кросс-компилируется в докере: в образе лежит OpenWrt SDK, сборка собирает CLI-клиент и упаковывает его вместе с procd-сервисом и страницей LuCI в один пакет. На хосте, кроме самого докера, ничего ставить не нужно. Установка и работа с готовым пакетом описаны в разделе *Установка FPTN на роутер с OpenWrt*.
-
-Докерфайлы разложены по каталогам `deploy/openwrt/platforms/<архитектура>/<ветка OpenWrt>`. Каталоги 25.12.5 дают `.apk`, каталоги 24.10.7 — `.ipk`:
-
-| Архитектура пакетов | Каталог | Устройства |
-|---|---|---|
-| `aarch64_generic` | `aarch64-armsr` | виртуальные машины, NanoPi R2S / R4S / R5S |
-| `aarch64_cortex-a53` | `aarch64-mediatek-filogic` | Xiaomi AX3000T, Cudy TR3000, Xiaomi AX3600 / AX9000 |
-| `arm_cortex-a7_neon-vfpv4` | `armv7-ipq40xx` | GL.iNet GL-A1300 Slate Plus, GL-B1300, ZyXEL NBG6617 |
-| `x86_64` | `x86-64` | мини-ПК, виртуальные машины, Proxmox |
-| `mipsel_24kc` | `mipsel_24kc-mt7621` | Xiaomi Mi Router 4A Gigabit, Redmi AC2100, SNR-CPE-ME2 |
-| `mips_24kc` | `mips_24kc-ath79` | TP-Link Archer C7 и другие устройства на ath79 |
-
-Выполните блок, соответствующий вашему устройству и вашей ветке OpenWrt, — он собирает образ и кладет пакет в текущий каталог.
-
-**OpenWrt 25.12.x, `.apk`**
-
-`aarch64_generic`:
-
-```bash
-docker build -t openwrt-armv8-25.12.5 -f ./deploy/openwrt/platforms/aarch64-armsr/25.12.5/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-armv8-25.12.5 cp -av /out/. /dst/
-```
-
-`aarch64_cortex-a53`:
-
-```bash
-docker build -t openwrt-filogic-25.12.5 -f ./deploy/openwrt/platforms/aarch64-mediatek-filogic/25.12.5/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-filogic-25.12.5 cp -av /out/. /dst/
-```
-
-`arm_cortex-a7_neon-vfpv4`:
-
-```bash
-docker build -t openwrt-ipq40xx-25.12.5 -f ./deploy/openwrt/platforms/armv7-ipq40xx/25.12.5/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-ipq40xx-25.12.5 cp -av /out/. /dst/
-```
-
-`x86_64`:
-
-```bash
-docker build -t openwrt-x86-64-25.12.5 -f ./deploy/openwrt/platforms/x86-64/25.12.5/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-x86-64-25.12.5 cp -av /out/. /dst/
-```
-
-`mipsel_24kc` (MT7621 — Xiaomi 4A, Redmi AC2100, SNR-CPE-ME2):
-
-```bash
-docker build -t openwrt-mt7621-25.12.5 -f ./deploy/openwrt/platforms/mipsel_24kc-mt7621/25.12.5/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-mt7621-25.12.5 cp -av /out/. /dst/
-```
-
-`mips_24kc` (ath79 — TP-Link Archer C7):
-
-```bash
-docker build -t openwrt-ath79-25.12.5 -f ./deploy/openwrt/platforms/mips_24kc-ath79/25.12.5/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-ath79-25.12.5 cp -av /out/. /dst/
-```
-
-**OpenWrt 24.10.x, `.ipk`**
-
-`aarch64_generic`:
-
-```bash
-docker build -t openwrt-armv8-24.10.7 -f ./deploy/openwrt/platforms/aarch64-armsr/24.10.7/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-armv8-24.10.7 cp -av /out/. /dst/
-```
-
-`aarch64_cortex-a53`:
-
-```bash
-docker build -t openwrt-filogic-24.10.7 -f ./deploy/openwrt/platforms/aarch64-mediatek-filogic/24.10.7/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-filogic-24.10.7 cp -av /out/. /dst/
-```
-
-`arm_cortex-a7_neon-vfpv4`:
-
-```bash
-docker build -t openwrt-ipq40xx-24.10.7 -f ./deploy/openwrt/platforms/armv7-ipq40xx/24.10.7/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-ipq40xx-24.10.7 cp -av /out/. /dst/
-```
-
-`x86_64`:
-
-```bash
-docker build -t openwrt-x86-64-24.10.7 -f ./deploy/openwrt/platforms/x86-64/24.10.7/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-x86-64-24.10.7 cp -av /out/. /dst/
-```
-
-`mipsel_24kc` (MT7621 — Xiaomi 4A, Redmi AC2100, SNR-CPE-ME2):
-
-```bash
-docker build -t openwrt-mt7621-24.10.7 -f ./deploy/openwrt/platforms/mipsel_24kc-mt7621/24.10.7/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-mt7621-24.10.7 cp -av /out/. /dst/
-```
-
-`mips_24kc` (ath79 — TP-Link Archer C7):
-
-```bash
-docker build -t openwrt-ath79-24.10.7 -f ./deploy/openwrt/platforms/mips_24kc-ath79/24.10.7/Dockerfile .
-docker run --rm -v "$PWD:/dst" openwrt-ath79-24.10.7 cp -av /out/. /dst/
-```
-
-У каждой комбинации свой тег образа, поэтому сборки не затирают друг друга.
-
-Образы SDK существуют только под `linux/amd64`, поэтому на Apple Silicon сборка идет через эмуляцию. Первый запуск занимает около часа: зависимости собираются из исходников, дальше они кешируются в слоях образа.
-
-Без указания версии пакет получает номер `0.0.0`. Для релизной сборки передайте ее явно:
-
-```bash
-docker build --build-arg PKG_VERSION=0.4.4 -t openwrt-armv8-25.12.5 -f ./deploy/openwrt/platforms/aarch64-armsr/25.12.5/Dockerfile .
-```
-
-Все, что попадает в пакет, лежит в `deploy/openwrt/data`: UCI-конфиг, procd-сервис, страница LuCI и скрипты упаковки для обоих форматов. Для другой архитектуры скопируйте один из каталогов платформ и поправьте тег базового образа, `TOOLCHAIN_DIR`, `CROSS_PREFIX`, `CONAN_ARCH` и `PKG_ARCH`. Имя каталога тулчейна можно посмотреть в самом образе SDK:
-
-```bash
-docker run --rm openwrt/sdk:mediatek-filogic-25.12.5 ls /builder/staging_dir
+conan install . --output-folder=build --build=missing -o with_gui_client=True --settings build_type=Release -s compiler.cppstd=20
+cmake -S . -B build -G "Visual Studio 17 2022" -DCMAKE_TOOLCHAIN_FILE="build/conan_toolchain.cmake"
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+cmake --build build --config Release --target build-installer
 ```
 
 </details>
+
+
+
+
+
 
 <details>
   <summary><strong>Использование CLion IDE для разработки</strong></summary>
@@ -424,7 +153,7 @@ docker run --rm openwrt/sdk:mediatek-filogic-25.12.5 ls /builder/staging_dir
 Выполните следующую команду в корневой папке проекта:
 
 ```bash
-conan install . --output-folder=cmake-build-debug --build=missing -s compiler.cppstd=17 -o with_gui_client=True --settings build_type=Debug
+conan install . --output-folder=cmake-build-debug --build=missing -s compiler.cppstd=20 -o with_gui_client=True --settings build_type=Debug
 ```
 
 Откройте проект в CLion. После открытия автоматически появится окно **Open Project Wizard**. В нём необходимо добавить следующий параметр CMake:

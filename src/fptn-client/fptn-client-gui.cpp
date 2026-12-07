@@ -4,10 +4,6 @@ Copyright (c) 2024-2026 Stas Skokov
 Distributed under the MIT License (https://opensource.org/licenses/MIT)
 =============================================================================*/
 
-#if defined(__linux__) || defined(__APPLE__)
-#include <unistd.h>
-#endif
-
 #include <iostream>
 #include <memory>
 
@@ -21,14 +17,8 @@ Distributed under the MIT License (https://opensource.org/licenses/MIT)
 #include "gui/tray/tray.h"
 #include "routing/route_manager.h"
 
-#ifdef __APPLE__
-#include "utils/macos/admin.h"
-#endif
-
 namespace {
-#if defined(__linux__) || defined(__APPLE__)
-void SignalHandler(int) { QApplication::quit(); }
-#elif defined(_WIN32)
+#if defined(_WIN32)
 BOOL WINAPI SignalHandler(DWORD ctrlType) {
   if (ctrlType == CTRL_C_EVENT || ctrlType == CTRL_BREAK_EVENT) {
     qApp->quit();
@@ -36,25 +26,12 @@ BOOL WINAPI SignalHandler(DWORD ctrlType) {
   }
   return FALSE;
 }
-#else
-#error "Unsupported platform"
 #endif
 
 }  // namespace
 
 int main(int argc, char* argv[]) {
   try {
-#ifdef __linux__
-    if (geteuid() != 0) {
-      std::cerr << "You must be root to run this program.\n";
-      return EXIT_FAILURE;
-    }
-#elif defined(__APPLE__)
-    if (!fptn::utils::macos::RestartApplicationWithAdminRights()) {
-      return EXIT_FAILURE;  // Failed to get admin rights
-    }
-#endif
-
     // Initialize logger
     if (fptn::logger::init("fptn-client-gui")) {
       SPDLOG_INFO("Application started successfully.");
@@ -66,32 +43,13 @@ int main(int argc, char* argv[]) {
 
     fptn::time::TimeProvider::Instance();
 
-#ifdef __linux__
-    fptn::routing::HealStaleResolvConf();
-#endif
-
     // Setup signal handler
-#if defined(__APPLE__) || defined(__linux__)
-    std::signal(SIGINT, SignalHandler);
-    std::signal(SIGHUP, SignalHandler);
-    std::signal(SIGTERM, SignalHandler);
-    std::signal(SIGQUIT, SignalHandler);
-#if __linux__
-    std::signal(SIGPWR, SignalHandler);
-#endif
-#elif defined(_WIN32)
     SetConsoleCtrlHandler(SignalHandler, TRUE);
-#endif
 
     // Initialize GUI app
     QApplication::setDesktopSettingsAware(true);
     QApplication::setQuitOnLastWindowClosed(false);
-#if __APPLE__
-    QCoreApplication::setSetuidAllowed(true);
-    QApplication::setAttribute(Qt::AA_MacDontSwapCtrlAndMeta, false);
-#elif defined(_WIN32)
     QApplication::setStyle(QStyleFactory::create("windowsvista"));
-#endif
 
     QApplication app(argc, argv);
     const auto settings =

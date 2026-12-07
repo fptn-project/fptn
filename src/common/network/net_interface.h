@@ -356,25 +356,15 @@ class GenericTunInterface final
 };
 
 }  // namespace fptn::common::network
-// Platform-specific TUN device includes (outside namespace to avoid nesting)
-#if defined(__APPLE__)
-#include "common/network/tun/darwin_tun_device.h"
-
-#elif defined(__linux__)
-#include "common/network/tun/linux_tun_device.h"
-#elif defined(_WIN32)
+// The Windows client uses Wintun as its network tunnel device.
+#if defined(_WIN32)
 #include "common/network/tun/win_tun_device.h"
+#else
+#error "This fork supports Windows builds only"
 #endif
 
 namespace fptn::common::network {
-// Platform-specific TUN interface aliases
-#if defined(__APPLE__)
-using TunInterface = GenericTunInterface<DarwinTunDevice>;
-#elif defined(__linux__)
-using TunInterface = GenericTunInterface<LinuxTunDevice>;
-#elif defined(_WIN32)
 using TunInterface = GenericTunInterface<WinTunDevice>;
-#endif
 
 using TunInterfaceSPtr = std::shared_ptr<TunInterface>;
 }  // namespace fptn::common::network

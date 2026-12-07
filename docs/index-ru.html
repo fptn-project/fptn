@@ -160,13 +160,7 @@
         .dropdown:hover .dropdown-content {
             display: block;
         }
-        .download.openwrt .dropdown-content a {
-            white-space: nowrap;
-        }
-        .download.openwrt .dropdown-content small {
-            display: block;
-            color: #777;
-        }        .toolbox-ad {
+        .toolbox-ad {
             padding: 15px;
             background-color: #f9f9f9;
             border: 1px solid #ccc;
@@ -414,9 +408,7 @@
                     <br>
 
                     <p>
-                        FPTN is a fully custom-built VPN technology — developed from scratch, including the core protocol, server implementation, and cross-platform clients.
-                        It is a non-commercial, open-source project developed by volunteers and designed to bypass censorship.
-                    </p>
+                        FPTN is a VPN technology with a Windows desktop client and shared network protocol.</p>
 
                     <p>
                         The project relies entirely on donations — support us on <a target="_blank" href="https://boosty.to/fptn">Boosty</a> or via TON wallet
@@ -427,23 +419,11 @@
                     </p>
 
                     <p>
-                        The VPN-client is a mobile application or a compact desktop application with an interface located in the system tray.
+                        The VPN-client is a compact Windows desktop application with an interface located in the system tray.
                         No registration process is required! We will send the access token via the <a target="_blank" href="https://t.me/fptn_bot">bot</a> on Telegram.
                     </p>
 
-                    <div class="swiper mySwiper">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <img style="width: auto; max-height: 550px" class="img-center" src="images/android/en/04.jpeg" alt="Application"/>
-                            </div>
-                            <div class="swiper-slide">
-                                <img style="width: auto; max-height: 200px" class="img-center" src="images/tray_view_en.png" alt="Application"/>
-                            </div>
-                        </div>
-                        <div class="swiper-pagination"></div>
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div>
-                    </div>
+
 
                     <p>
                         FPTN operates over the HTTPS protocol, effectively masking traffic and enabling users to bypass censorship restrictions.
@@ -474,19 +454,7 @@
                         Здесь нет процесса регистрации! Мы пришлем токен доступа через <a target="_blank" href="https://t.me/fptn_bot">бота</a> в Telegram
                     </p>
 
-                    <div class="swiper mySwiper">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <img style="width: auto; max-height: 550px" class="img-center" src="images/android/ru/04.jpeg" alt="Application"/>
-                            </div>
-                            <div class="swiper-slide">
-                                <img style="width: auto; max-height: 200px" class="img-center" src="images/tray_view_ru.png" alt="Application"/>
-                            </div>
-                        </div>
-                        <div class="swiper-pagination"></div>
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div>
-                    </div>
+
 
                     <p>
                         FPTN работает через протокол HTTPS, эффективно маскируя трафик и позволяя обходить ограничения цензуры.
@@ -504,364 +472,22 @@
                 </div>
 
                 <div class="tabs">
-                    <button class="tablink active" onclick="openTab('android')">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M3 20.5V3.50002C3 2.91002 3.34 2.39002 3.84 2.15002L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5ZM16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12ZM20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.50002L20.16 10.81ZM6.05 2.66002L16.81 8.88002L14.54 11.15L6.05 2.66002Z" fill="#19191C" fill-opacity="0.4"/>
-                        </svg>
-                        Android</button>
-                    <button class="tablink" onclick="openTab('win')">
+
+                    <button class="tablink active" onclick="openTab('win')">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3.001 5.479L10.378 4.463V11.59H3L3.001 5.479ZM3.001 18.521L10.378 19.538V12.498H3L3.001 18.521ZM11.189 19.646L21.001 21V12.498H11.189V19.646ZM11.189 4.354V11.59H21.001V3L11.189 4.354Z" fill="#19191C" fill-opacity="0.4"/>
                         </svg>
                         Windows
                     </button>
-                    <button class="tablink" onclick="openTab('macos')">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M21.18 16.5222C20.6828 17.623 20.445 18.1152 19.8065 19.0879C18.9144 20.4465 17.6549 22.1417 16.0977 22.1533C14.7125 22.165 14.355 21.2496 12.4752 21.2645C10.5954 21.2737 10.2039 22.1699 8.81708 22.1558C7.25987 22.1417 6.06764 20.6144 5.17471 19.2584C2.67802 15.4547 2.41447 10.9968 3.95754 8.62477C5.04917 6.94285 6.77682 5.95515 8.39888 5.95515C10.0509 5.95515 11.0893 6.86303 12.4553 6.86303C13.7805 6.86303 14.5878 5.95265 16.4984 5.95265C17.9434 5.95265 19.4715 6.73999 20.5631 8.09849C16.9914 10.0556 17.5717 15.1571 21.18 16.5222ZM15.0484 4.43451C15.7435 3.54242 16.2706 2.28368 16.0794 1C14.9453 1.07732 13.6192 1.80147 12.8444 2.73929C12.1427 3.59314 11.5607 4.86185 11.7877 6.089C13.0248 6.12891 14.3052 5.39146 15.0484 4.43451Z" fill="#19191C" fill-opacity="0.4"/>
-                        </svg>
-                        MacOS
-                    </button>
-                    <button class="tablink" onclick="openTab('linux')">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M22 12C22 14.6522 20.9464 17.1957 19.0711 19.0711C17.1957 20.9464 14.6522 22 12 22C10.6868 22 9.38642 21.7413 8.17317 21.2388C6.95991 20.7362 5.85752 19.9997 4.92893 19.0711C3.05357 17.1957 2 14.6522 2 12C2 9.34784 3.05357 6.8043 4.92893 4.92893C6.8043 3.05357 9.34784 2 12 2C13.3132 2 14.6136 2.25866 15.8268 2.7612C17.0401 3.26375 18.1425 4.00035 19.0711 4.92893C19.9997 5.85752 20.7362 6.95991 21.2388 8.17317C21.7413 9.38642 22 10.6868 22 12ZM14.34 7.74C14.92 8.07 15.65 7.87 16 7.3C16.31 6.73 16.12 6 15.54 5.66C14.97 5.33 14.23 5.5 13.9 6.1C13.57 6.67 13.77 7.41 14.34 7.74ZM11.88 15.5C11.35 15.5 10.85 15.39 10.41 15.18L9.57 16.68C10.27 17 11.05 17.22 11.88 17.22C12.37 17.22 12.83 17.15 13.28 17.03C13.36 16.54 13.64 16.1 14.1 15.84C14.56 15.57 15.08 15.55 15.54 15.72C16.43 14.85 17 13.66 17.09 12.33L15.38 12.31C15.301 13.183 14.8978 13.9947 14.25 14.5852C13.6021 15.1757 12.7566 15.5021 11.88 15.5ZM11.88 8.5C13.72 8.5 15.22 9.89 15.38 11.69L17.09 11.66C17.0076 10.3808 16.4556 9.17711 15.54 8.28C15.08 8.45 14.55 8.42 14.1 8.16C13.64 7.9 13.36 7.45 13.28 6.97C12.83 6.85 12.37 6.78 11.88 6.78C11.05 6.78 10.27 6.97 9.57 7.32L10.41 8.82C10.85 8.61 11.35 8.5 11.88 8.5ZM8.37 12C8.37 10.81 8.96 9.76 9.86 9.13L9 7.65C7.92648 8.36101 7.15364 9.44371 6.83 10.69C7.21 11 7.45 11.47 7.45 12C7.45 12.53 7.21 13 6.83 13.31C7.15412 14.5534 7.92714 15.6328 9 16.34L9.86 14.87C8.96 14.24 8.37 13.19 8.37 12ZM14.34 16.26C13.77 16.59 13.57 17.32 13.9 17.9C14.23 18.47 14.97 18.67 15.54 18.34C16.12 18 16.31 17.27 16 16.7C15.65 16.12 14.92 15.93 14.34 16.26ZM5.76 10.8C5.1 10.8 4.56 11.34 4.56 12C4.56 12.66 5.1 13.2 5.76 13.2C6.43 13.2 6.96 12.66 6.96 12C6.96 11.34 6.43 10.8 5.76 10.8Z" fill="#19191C" fill-opacity="0.4"/>
-                        </svg>
-                        Linux
-                    </button>
-                    <button class="tablink" onclick="openTab('openwrt')">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6 3C6.55 3 7 3.45 7 4V13H17V4C17 3.45 17.45 3 18 3C18.55 3 19 3.45 19 4V13H20C21.1 13 22 13.9 22 15V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V15C2 13.9 2.9 13 4 13H5V4C5 3.45 5.45 3 6 3ZM6 15.5C5.45 15.5 5 15.95 5 16.5C5 17.05 5.45 17.5 6 17.5C6.55 17.5 7 17.05 7 16.5C7 15.95 6.55 15.5 6 15.5ZM9.5 15.5C8.95 15.5 8.5 15.95 8.5 16.5C8.5 17.05 8.95 17.5 9.5 17.5C10.05 17.5 10.5 17.05 10.5 16.5C10.5 15.95 10.05 15.5 9.5 15.5Z" fill="#19191C" fill-opacity="0.4"/>
-                        </svg>
-                        OpenWrt
-                    </button>
-                </div>
 
-                <div class="download active android">
-                    <div class="wrapper">
-                        <div class="item">
-                            <p>
-                                <span class="language-en">Google play</span>
-                                <span class="language-ru">Google play</span>
-                            </p>
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2 language-ru" onclick="downloadUrl('google_play')">Скачать</a>
-                                <a class="dropdown-button download_2 language-en" onclick="downloadUrl('google_play')">Download</a>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <p>
-                                <span class="language-en">Download Android app from GitHub</span>
-                                <span class="language-ru">Скачать Android приложение с GitHub</span>
-                            </p>
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2 language-ru" onclick="downloadUrl('android_apk')">Скачать</a>
-                                <a class="dropdown-button download_2 language-en" onclick="downloadUrl('android_apk')">Download</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="toolbox-ad language-ru">
-                        <h3>Установка и настройка</h3>
-                        <br/>
-
-                        <p>
-                            Перейдите в <a target="_blank" href="https://t.me/fptn_bot">Telegram-бот</a> и сгенерируйте токен командой <code>/token</code>, затем скопируйте его.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_ru.png" alt="Settings"/>
-
-                            <br/>
-                            Вставьте токен в соответствующее поле.
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/ru/01.jpeg" alt="Application"/>
-                            <br/>
-                            Войдите в приложение, используя полученный токен.
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/ru/02.jpeg" alt="Application"/>
-                            <br/>
-                            Выберите VPN-сервер из списка доступных (Режим "Авто" подберет наиболее оптимальный сервер или можете выбрать сервер из списка доступных). Для включения VPN-сервиса нажмите на кнопку в центре экрана, которая активирует подключение к выбранному серверу.
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/ru/03.jpeg" alt="Application"/>
-                            <br/>
-                            Готово!
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/ru/04.jpeg" alt="Application"/>
-
-                        </p>
-
-                    </div>
-
-                    <div class="toolbox-ad language-en">
-                        <h3>Installation and Setup</h3>
-                        <br/>
-
-                        <p>
-                            Go to the <a target="_blank" href="https://t.me/fptn_bot">Telegram bot</a> and generate your token by sending the <code>/token</code> command. Then copy the token.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_en.png" alt="Settings"/>
-
-                            <br/>
-                            Insert the token into the appropriate field.
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/en/01.jpeg" alt="Application"/>
-                            <br/>
-                            Log into the application using the obtained token.
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/en/02.jpeg" alt="Application"/>
-                            <br/>
-                            Select a VPN server from the list of available servers (the "Auto" mode will choose the most optimal server, or you can manually select a server from the list). To enable the VPN service, press the button in the center of the screen, which will activate the connection to the selected server.
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/en/03.jpeg" alt="Application"/>
-                            <br/>
-                            Done!
-                            <br/><br/>
-                            <img style="width: 100%; max-width: 300px" class="img-center" src="images/android/en/04.jpeg" alt="Application"/>
-                        </p>
-
-                    </div>
 
 
                 </div>
-                <div class="download macos">
-                    <div class="wrapper">
-                        <div class="item">
-                            <p>
-                                <span class="language-en">MacOS client (Apple Silicon)</span>
-                                <span class="language-ru">Клиент для MacOS (Apple Silicon)</span>
-                            </p>
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2 language-ru" onclick="downloadUrl('macos_m')">Скачать</a>
-                                <a class="dropdown-button download_2 language-en" onclick="downloadUrl('macos_m')">Download</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="toolbox-ad language-ru">
-                        <h3>Установка и настройка</h3>
-
-                        <br/>
-
-                        <p>
-                            При установке клиента на MacOS вам может понадобиться более детальная <a target="_blank" href="https://github.com/batchar2/fptn/blob/master/docs/macos/README.md">инструкция</a> из-за проблем с драйверами
-                        </p>
-
-                        <p>
-                            Перейдите в <a target="_blank" href="https://t.me/fptn_bot">Telegram-бот</a> и сгенерируйте токен командой <code>/token</code>, затем скопируйте его.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_ru.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            После запуска приложения нажмите на иконку в системном трее чтобы открыть контекстное меню.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/macos/ru/client.png" alt="Application"/>
-                        </p>
-
-                        <p>
-                            Вставьте сюда токен из <a target="_blank" href="https://t.me/fptn_bot">Telegram-бота</a>
-                            <img style="width: 100%" class="img-center" src="images/macos/ru/settings-2.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Сохраните токен.
-                            <img style="width: 100%" class="img-center" src="images/macos/ru/settings-3.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Закройте окно настроек и попробуйте подключиться
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/macos/ru/running-client.png" alt="Settings"/>
-                        </p>
-                    </div>
-
-                    <div class="toolbox-ad language-en">
-                        <h3>Installation and Setup</h3>
-
-                        <br/>
-
-                        <p>
-                            When installing the client on macOS, you may need a more detailed <a target="_blank" href="https://github.com/batchar2/fptn/blob/master/docs/macos/README.md">guide</a> due to driver-related issues.
-                        </p>
-
-                        <p>
-                            Go to the <a target="_blank" href="https://t.me/fptn_bot">Telegram bot</a> and generate your token by sending the <code>/token</code> command. Then copy the token.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_en.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            After launching the app, click on the tray icon to open the context menu.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/macos/en/client.png" alt="Application"/>
-                        </p>
-
-                        <p>
-                            Paste the token you received from the <a target="_blank" href="https://t.me/fptn_bot">Telegram bot</a> into the token field.
-                            <img style="width: 100%" class="img-center" src="images/macos/en/settings-2.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Save the token.
-                            <img style="width: 100%" class="img-center" src="images/macos/en/settings-3.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Close the settings window and try connecting.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/macos/en/running-client.png" alt="Settings"/>
-                        </p>
-                    </div>
-                </div>
-                <div class="download linux">
-                    <div class="wrapper">
-                        <div class="item">
-                            <p>
-                                <span class="language-en">Download Linux client</span>
-                                <span class="language-ru">Скачать Linux клиент</span>
-                            </p>
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2 language-ru" onclick="downloadUrl('linux_l_server')">Linux клиент</a>
-                                <a class="dropdown-button download_2 language-en" onclick="downloadUrl('linux_l_server')">Linux client</a>
-                                <div class="dropdown-content">
-                                    <a class="language-ru" href="#" onclick="downloadUrl('linux_l_client')">Ubuntu (x86_64)</a>
-                                    <a class="language-ru" href="#" onclick="downloadUrl('linux_a_client')">Ubuntu (ARM64)</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <p>
-                                <span class="language-en">Commandline tools</span>
-                                <span class="language-ru">Инструменты командной строки</span>
-                            </p>
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2 language-ru" onclick="downloadUrl('linux_l_client')">Linux утилиты</a>
-                                <a class="dropdown-button download_2 language-en" onclick="downloadUrl('linux_l_client')">Linux utils</a>
-                                <div class="dropdown-content">
-                                    <a href="#" onclick="downloadUrl('linux_l_server')">FPTN Server (Ubuntu x86_64)</a>
-                                    <a href="#" onclick="downloadUrl('linux_a_server')">FPTN Server (Ubuntu ARM64)</a>
-                                    <a href="#" onclick="downloadUrl('linux_l_client_cli')">CmdClient (Ubuntu x86_64)</a>
-                                    <a href="#" onclick="downloadUrl('linux_a_client_cli')">CmdClient (Ubuntu ARM64)</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="toolbox-ad language-ru">
-                        <h3>Установка и настройка</h3>
-
-                        <br/>
-
-                        <p>
-                            Скачайте .deb пакет FPTN-клиента и установите его вместе со всеми зависимостями, выполнив следующую команду (не забудьте заменить путь до пакета):
-                        </p>
-
-                        <code>
-                            sudo apt install -f ~/Downloads/path-to-deb
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            Перейдите в <a target="_blank" href="https://t.me/fptn_bot">Telegram-бот</a> и сгенерируйте токен командой <code>/token</code>, затем скопируйте его.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_ru.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Запустите FPTN-клиент.
-                            <img style="width: 100%" class="img-center" src="images/ubuntu/ru/1-icon.png" alt="Application"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Нажмите на иконку FPTN-клиента в системном трее, чтобы открыть контекстное меню.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/ubuntu/ru/2-tray.png" alt="Application"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Откройте настройки FPTN-клиента и нажмите кнопку "Добавить токен".
-                            <img style="width: 100%" src="images/ubuntu/ru/3-settings.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Вставьте сюда токен из <a target="_blank" href="https://t.me/fptn_bot">Telegram-бота</a> и сохраните
-                            <img style="width: 100%" src="images/ubuntu/ru/4-settings.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Закройте окно настроек
-                            <img style="width: 100%" src="images/ubuntu/ru/5-settings.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            В системном трее кликните по иконке приложения и выберите "Умное подключение". Эта функция автоматически подберет наиболее оптимальный сервер.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/ubuntu/ru/6-running-client.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Готово!
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/ubuntu/ru/7-running-client.png" alt="Settings"/>
-                        </p>
-                    </div>
 
 
-                    <div class="toolbox-ad language-en">
-                        <h3>Installation and Setup</h3>
-                        <br/>
-
-                        <p>
-                            Download the .deb package for the FPTN client and install it along with all dependencies by running the following command (make sure to replace the package path):
-                        </p>
-
-                        <code>
-                            sudo apt install -f ~/Downloads/path-to-deb
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            Go to the <a target="_blank" href="https://t.me/fptn_bot">Telegram bot</a> and generate a token by sending the <code>/token</code> command, then copy it.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_ru.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Launch the FPTN client.
-                            <img style="width: 100%" class="img-center" src="images/ubuntu/en/1-icon.png" alt="Application"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Click on the FPTN client icon in the system tray to open the context menu.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/ubuntu/en/2-tray.png" alt="Application"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Open the FPTN client settings and click the "Add token" button.
-                            <img style="width: 100%" src="images/ubuntu/en/3-settings.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Paste the token from the <a target="_blank" href="https://t.me/fptn_bot">Telegram bot</a> here and save it.
-                            <img style="width: 100%" src="images/ubuntu/en/4-settings.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Close the settings window.
-                            <img style="width: 100%" src="images/ubuntu/en/5-settings.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            In the system tray, click on the application icon and select "Smart Connection". This feature will automatically select the most optimal server.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/ubuntu/en/6-running-client.png" alt="Settings"/>
-                            <br/>
-                        </p>
-
-                        <p>
-                            Done!
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/ubuntu/en/7-running-client.png" alt="Settings"/>
-                        </p>
-                    </div>
 
 
-                </div>
-                <div class="download win">
+                <div class="download active win">
                     <p>
                         <span class="language-en">Download the client for Windows (supports Windows 10 and Windows 11, x86_64 architecture)</span>
                         <span class="language-ru">Скачать клиент для Windows (поддерживаются Windows 10 и Windows 11, архитектура x86_64)</span>
@@ -978,191 +604,16 @@
 
                 </div>
 
-                <div class="download openwrt">
-                    <div class="wrapper">
-                        <div class="item">
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2" onclick="downloadUrl('notes')">OpenWrt 25.12</a>
-                                <div class="dropdown-content">
-                                    <a href="#" onclick="downloadOpenWrt('25.12.x', 'aarch64_generic', 'apk')"><span class="language-ru">64-битный ARM, архитектура ARMv8</span><span class="language-en">64-bit ARM, ARMv8 architecture</span><small>aarch64_generic</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('25.12.x', 'aarch64_cortex-a53', 'apk')"><span class="language-ru">64-битный ARM, процессор Cortex-A53</span><span class="language-en">64-bit ARM, Cortex-A53 CPU</span><small>aarch64_cortex-a53</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('25.12.x', 'arm_cortex-a7_neon-vfpv4', 'apk')"><span class="language-ru">32-битный ARM, процессор Cortex-A7</span><span class="language-en">32-bit ARM, Cortex-A7 CPU</span><small>arm_cortex-a7_neon-vfpv4</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('25.12.x', 'x86_64', 'apk')"><span class="language-ru">64-битный Intel или AMD</span><span class="language-en">64-bit Intel or AMD</span><small>x86_64</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('25.12.x', 'mipsel_24kc', 'apk')"><span class="language-ru">MIPS, little-endian (MT7621)</span><span class="language-en">MIPS little-endian (MT7621)</span><small>mipsel_24kc</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('25.12.x', 'mips_24kc', 'apk')"><span class="language-ru">MIPS, big-endian (ath79)</span><span class="language-en">MIPS big-endian (ath79)</span><small>mips_24kc</small></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="dropdown">
-                                <a class="dropdown-button download_2" onclick="downloadUrl('notes')">OpenWrt 24.10</a>
-                                <div class="dropdown-content">
-                                    <a href="#" onclick="downloadOpenWrt('24.10.x', 'aarch64_generic', 'ipk')"><span class="language-ru">64-битный ARM, архитектура ARMv8</span><span class="language-en">64-bit ARM, ARMv8 architecture</span><small>aarch64_generic</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('24.10.x', 'aarch64_cortex-a53', 'ipk')"><span class="language-ru">64-битный ARM, процессор Cortex-A53</span><span class="language-en">64-bit ARM, Cortex-A53 CPU</span><small>aarch64_cortex-a53</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('24.10.x', 'arm_cortex-a7_neon-vfpv4', 'ipk')"><span class="language-ru">32-битный ARM, процессор Cortex-A7</span><span class="language-en">32-bit ARM, Cortex-A7 CPU</span><small>arm_cortex-a7_neon-vfpv4</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('24.10.x', 'x86_64', 'ipk')"><span class="language-ru">64-битный Intel или AMD</span><span class="language-en">64-bit Intel or AMD</span><small>x86_64</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('24.10.x', 'mipsel_24kc', 'ipk')"><span class="language-ru">MIPS, little-endian (MT7621)</span><span class="language-en">MIPS little-endian (MT7621)</span><small>mipsel_24kc</small></a>
-                                    <a href="#" onclick="downloadOpenWrt('24.10.x', 'mips_24kc', 'ipk')"><span class="language-ru">MIPS, big-endian (ath79)</span><span class="language-en">MIPS big-endian (ath79)</span><small>mips_24kc</small></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="toolbox-ad language-ru">
-                        <h3>Установка и настройка</h3>
 
-                        <br/>
-
-                        <p>
-                            Пакет выбирается по ветке OpenWrt и архитектуре пакетов роутера. Архитектуру покажет сам роутер — на 25.12:
-                        </p>
-
-                        <code>
-                            apk --print-arch
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            На 24.10 архитектура — строка с самым большим числом, например <code>arch aarch64_cortex-a53 10</code>:
-                        </p>
-
-                        <code>
-                            opkg print-architecture
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            Перенесите пакет на роутер и установите. На 25.12:
-                        </p>
-
-                        <code>
-                            scp fptn-client-*.apk root@192.168.1.1:/tmp/
-                        </code>
-                        <br/>
-                        <code>
-                            apk update &amp;&amp; apk add --allow-untrusted /tmp/fptn-client-*.apk
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            На 24.10:
-                        </p>
-
-                        <code>
-                            scp fptn-client-*.ipk root@192.168.1.1:/tmp/
-                        </code>
-                        <br/>
-                        <code>
-                            opkg update &amp;&amp; opkg install /tmp/fptn-client-*.ipk
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            Во время установки роутеру нужен работающий интернет: <code>kmod-tun</code> и <code>ip-full</code> скачиваются из репозитория OpenWrt.
-                        </p>
-
-                        <p>
-                            Перейдите в <a target="_blank" href="https://t.me/fptn_bot">Telegram-бот</a> и сгенерируйте токен командой <code>/token</code>, затем скопируйте его.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_ru.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Откройте в веб-интерфейсе роутера раздел <code>VPN</code> → <code>FPTN</code>, вставьте токен в поле «Токен доступа», поставьте галку «Включено» и нажмите «Сохранить и применить» — сервис запустится сразу.
-                            <img style="width: 100%" class="img-center" src="images/openwrt/ru/status.png" alt="Status"/>
-                        </p>
-                    </div>
-                    <div class="toolbox-ad language-en">
-                        <h3>Installation and Setup</h3>
-
-                        <br/>
-
-                        <p>
-                            Pick the package by the OpenWrt branch and the router's package architecture. The router tells its architecture — on 25.12:
-                        </p>
-
-                        <code>
-                            apk --print-arch
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            On 24.10 the architecture is the line with the largest number, for example <code>arch aarch64_cortex-a53 10</code>:
-                        </p>
-
-                        <code>
-                            opkg print-architecture
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            Copy the package to the router and install it. On 25.12:
-                        </p>
-
-                        <code>
-                            scp fptn-client-*.apk root@192.168.1.1:/tmp/
-                        </code>
-                        <br/>
-                        <code>
-                            apk update &amp;&amp; apk add --allow-untrusted /tmp/fptn-client-*.apk
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            On 24.10:
-                        </p>
-
-                        <code>
-                            scp fptn-client-*.ipk root@192.168.1.1:/tmp/
-                        </code>
-                        <br/>
-                        <code>
-                            opkg update &amp;&amp; opkg install /tmp/fptn-client-*.ipk
-                        </code>
-                        <br/>
-                        <br/>
-
-                        <p>
-                            The router needs working internet during installation: <code>kmod-tun</code> and <code>ip-full</code> are pulled from the OpenWrt repository.
-                        </p>
-
-                        <p>
-                            Go to the <a target="_blank" href="https://t.me/fptn_bot">Telegram bot</a> and generate a token by sending the <code>/token</code> command, then copy it.
-                            <img style="width: 100%; max-width: 400px" class="img-center" src="images/telegram_token_en.png" alt="Settings"/>
-                        </p>
-
-                        <p>
-                            Open <code>VPN</code> → <code>FPTN</code> in the router web interface, paste the token into the "Access token" field, tick "Enabled" and press "Save &amp; Apply" — the service starts right away.
-                            <img style="width: 100%" class="img-center" src="images/openwrt/en/status.png" alt="Status"/>
-                        </p>
-                    </div>
-                </div>
 
                 <div class="toolbox-ad shared-info language-ru">
-                    <p>
-                        А еще, можно легко превратить RaspberryPi/OrangePi в WiFi-точку доступа и установить на неё FPTN-клиент.
-                        В этом случае все устройства, подключённые к WiFi, получат доступ к интернету, обходя любые ограничения.
-                        <a target="_blank" href="https://github.com/batchar2/fptn/blob/master/deploy/linux/wifi/README.ru.md">Информация тут</a>
 
-                        <img style="width: 100%" src="images/orangepi.jpg" alt="Settings"/>
-                    </p>
                     <p>Любую помощь можно получить в <a href="https://t.me/fptn_project" target="_blank">
                         нашем Telegram чате</a>!</p>
 
                 </div>
                 <div class="toolbox-ad shared-info language-en">
-                    <p>
-                        You can also easily turn a Raspberry Pi or Orange Pi into a WiFi access point and install the FPTN client on it.
-                        In this case, all devices connected to the WiFi will have unrestricted internet access, bypassing any limitations.
-                        <a target="_blank" href="https://github.com/batchar2/fptn/blob/master/deploy/linux/wifi/README.ru.md">More information here</a>
 
-                        <img style="width: 100%" src="images/orangepi.jpg" alt="Settings"/>
-                    </p>
                     <p>For any assistance, feel free to join <a href="https://t.me/fptn_project" target="_blank">
                         our Telegram chat</a>!</p>
                 </div>
@@ -1180,12 +631,10 @@
     </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
     const owner = 'fptn-project';
     const repo = 'fptn';
     const tag_name = '0.4.3'
-    const android_url = 'https://github.com/fptn-project/FptnClient-Android/releases/download/1.3.28.0/fptn-android-1.3.28.0-all-platforms-universal.apk'
 
     function openTab(tabName) {
         const tabs = document.getElementsByClassName('tablink');
@@ -1200,51 +649,11 @@
         document.querySelector(`[onclick="openTab('${tabName}')"]`).classList.add('active');
     }
     function downloadUrl(name) {
-        let url = ''
-        switch (name) {
-            case 'macos_m':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-${tag_name}-apple-silicon.pkg`
-            break;
-            case 'macos_intel':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-${tag_name}-intel.pkg`
-            break;
-            case 'linux_l_server':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-server-${tag_name}-ubuntu22.04-amd64.deb`
-                break;
-            case 'linux_a_server':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-server-${tag_name}-ubuntu22.04-arm64.deb`
-                break;
-            case 'linux_l_client':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-${tag_name}-ubuntu22.04-amd64.deb`
-                break;
-            case 'linux_a_client':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-${tag_name}-ubuntu22.04-arm64.deb`
-                break;
-            case 'linux_l_client_cli':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-cli-${tag_name}-ubuntu22.04-amd64.deb`
-                break;
-            case 'linux_a_client_cli':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-cli-${tag_name}-ubuntu22.04-arm64.deb`
-                break;
-            case 'w_client':
-                url = `https://github.com/${owner}/${repo}/releases/download/${tag_name}/FptnClientInstaller-${tag_name}-windows-x64_x86.zip`
-                break;
-            case 'notes':
-                url = `https://github.com/${owner}/${repo}/releases/latest`
-                break;
-            case 'android_apk':
-                url = android_url
-                break;
-            case 'google_play':
-                url = `https://play.google.com/store/apps/details?id=org.fptn.vpn`
-                break;
-            default:
+        if (name === 'w_client') {
+            window.open('https://github.com/' + owner + '/' + repo + '/releases/download/' + tag_name + '/FptnClientInstaller-' + tag_name + '-windows-x64_x86.zip', '_blank').focus();
+        } else if (name === 'notes') {
+            window.open('https://github.com/' + owner + '/' + repo + '/releases/latest', '_blank').focus();
         }
-        window.open(url, '_blank').focus();
-    }
-
-    function downloadOpenWrt(branch, arch, ext) {
-        window.open(`https://github.com/${owner}/${repo}/releases/download/${tag_name}/fptn-client-${tag_name}-openwrt-${branch}-${arch}.${ext}`, '_blank').focus();
     }
 
     function copyAddress(el, address) {
@@ -1289,15 +698,6 @@
         hideBlocks(lan)
     }
 
-    var swiper = new Swiper(".mySwiper", {
-      pagination: {
-        el: ".swiper-pagination",
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-    });
-</script>
+    </script>
 </body>
 </html>

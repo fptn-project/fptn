@@ -2,11 +2,7 @@ project(fptn-client)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
-if(APPLE OR UNIX)
-  set(TUNTAP_LIB tuntap++)
-else()
-  set(TUNTAP_LIB Wintun rpcrt4 iphlpapi Kernel32.lib)
-endif()
+set(TUNTAP_LIB Wintun rpcrt4 iphlpapi Kernel32.lib)
 
 find_package(OpenSSL REQUIRED)
 find_package(argparse REQUIRED)
@@ -34,7 +30,6 @@ add_custom_command(
   OUTPUT "${ADBLOCK_GENERATED}"
   COMMAND ${CMAKE_COMMAND} -DGZ=${ADBLOCK_BLOCKLIST_GZ}
           -DOUTPUT=${ADBLOCK_GENERATED} -DSYMBOL=kBlocklistGz
-          -DFPTN_OPENWRT=${FPTN_OPENWRT}
           -P "${CMAKE_SOURCE_DIR}/depends/cmake/FetchBlocklist.cmake"
   DEPENDS "${CMAKE_SOURCE_DIR}/depends/cmake/FetchBlocklist.cmake"
   COMMENT "Downloading and embedding ad-block domain list"
@@ -135,11 +130,6 @@ WarningsAsErrors: ''
     set(QT_ADDITIONAL_PARAMS WIN32)
   endif()
 
-  set(PLATFORM_SPECIFIC_LIBS "")
-  if(APPLE)
-    set(PLATFORM_SPECIFIC_LIBS "-framework Security")
-  endif()
-
   # translations
   file(GLOB TRANSLATIONS gui/resources/translations/*.ts)
   set_source_files_properties(${TRANSLATIONS} PROPERTIES OUTPUT_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/gui/resources/translations/")
@@ -186,7 +176,6 @@ WarningsAsErrors: ''
     ${ADBLOCK_SOURCES}
     "${SPLIT_TUNNEL_GENERATED}"
     utils/windows/vpn_conflict.h
-    utils/macos/admin.h
     utils/speed_estimator/speed_estimator.cpp
     utils/speed_estimator/speed_estimator.h
     utils/speed_estimator/server_info.h
@@ -217,7 +206,6 @@ WarningsAsErrors: ''
             httplib::httplib
             "${TUNTAP_LIB}"
             "${BROTLI_DEC_LIB}"
-            "${BROTLI_COMMON_LIB}"
-            "${PLATFORM_SPECIFIC_LIBS}")
+            "${BROTLI_COMMON_LIB}")
   set_target_properties("${PROJECT_NAME}-gui" PROPERTIES AUTOMOC ON)
 endif()

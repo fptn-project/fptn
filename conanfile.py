@@ -36,14 +36,12 @@ class FPTN(ConanFile):
         "setup": [True, False],
         "with_gui_client": [True, False],
         "build_only_fptn_lib": [True, False],
-        "openwrt": [True, False],
     }
     default_options = {
         # --- program ---
         "setup": False,
         "with_gui_client": False,
         "build_only_fptn_lib": False,
-        "openwrt": False,
         # -- depends --
         "*:fPIC": True,
         "*:shared": False,
@@ -147,8 +145,6 @@ class FPTN(ConanFile):
             tc.variables["FPTN_BUILD_WITH_GUI_CLIENT"] = "True"
         if self.options.build_only_fptn_lib:
             tc.variables["FPTN_BUILD_ONLY_FPTN_LIB"] = "True"
-        if self.options.openwrt:
-            tc.variables["FPTN_OPENWRT"] = "True"
         if self._use_mimalloc():
             tc.variables["FPTN_WITH_MIMALLOC"] = "True"
 
@@ -296,14 +292,11 @@ class FPTN(ConanFile):
             ]
             if self._use_mimalloc():
                 self.cpp_info.requires.append("mimalloc::mimalloc")
-            if self.settings.os == "iOS":
-                self.cpp_info.frameworks = ["Security", "CFNetwork", "SystemConfiguration"]
-                self.cpp_info.system_libs = ["resolv"]
 
     def config_options(self):
         if self.settings.os == "Windows":
             self.options.rm_safe("fPIC")
-        if self.settings.os in ["iOS", "tvOS", "Android"] or self.options.build_only_fptn_lib:
+        if self.options.build_only_fptn_lib:
             self.options["boost"].without_process = True
 
     def export(self):
