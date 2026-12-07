@@ -10,13 +10,24 @@ on:
     types: [ published ]
 jobs:
   build_windows_AMD64:
-    runs-on: Windows11_AMD64
+    runs-on: windows-2022
+    timeout-minutes: 120
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           submodules: true
           fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install build tools
+        shell: powershell
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install conan==2.24.0 cmake-format requests numpy
+          choco install cppcheck --yes --no-progress
       - name: Set env
         shell: powershell
         if: github.event_name == 'release'
@@ -44,6 +55,7 @@ jobs:
       - name: Install dependencies
         shell: powershell
         run: |
+          conan profile detect --force
           conan install . --output-folder=build --build=missing -o with_gui_client=True --settings build_type=Release -s compiler.cppstd=20
       - name: Run cpplint
         run: |
