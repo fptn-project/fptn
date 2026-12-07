@@ -84,7 +84,7 @@ cd fptn-akam
 git submodule update --init --recursive
 python -m pip install conan==2.24.0
 conan profile detect --force
-conan install . --output-folder=build --build=missing -o with_gui_client=True --settings build_type=Release -s compiler.cppstd=20
+conan install . --output-folder=build --build=missing -o with_gui_client=True -o qt/*:with_md4c=False --settings build_type=Release -s compiler.cppstd=20
 cmake -S . -B build -G "Visual Studio 17 2022" -DCMAKE_TOOLCHAIN_FILE="build/conan_toolchain.cmake"
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure

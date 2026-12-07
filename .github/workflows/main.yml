@@ -57,7 +57,7 @@ jobs:
         shell: powershell
         run: |
           conan profile detect --force
-          conan install . --output-folder=build --build=missing -o with_gui_client=True --settings build_type=Release -s compiler.cppstd=20
+          conan install . --output-folder=build --build=missing -o with_gui_client=True -o qt/*:with_md4c=False --settings build_type=Release -s compiler.cppstd=20
       - name: Run cpplint
         run: |
           python cpplint.py --recursive --filter=-build/c++17,-whitespace/newline,-readability/braces --counting=total ./src/ ./tests/
