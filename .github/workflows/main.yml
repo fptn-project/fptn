@@ -22,6 +22,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Restore Conan package cache
+        id: conan-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.conan2
+          key: conan-windows-2022-${{ hashFiles('conanfile.py') }}-v1
       - name: Install build tools
         shell: powershell
         run: |
@@ -29,6 +35,7 @@ jobs:
           python -m pip install conan==2.24.0 cmake-format requests numpy
           choco install cppcheck nasm --yes --no-progress
           Add-Content $env:GITHUB_PATH "$env:ChocolateyInstall\bin"
+          Add-Content $env:GITHUB_PATH "C:\Program Files\Cppcheck"
       - name: Set env
         shell: powershell
         if: github.event_name == 'release'
@@ -58,6 +65,12 @@ jobs:
         run: |
           conan profile detect --force
           conan install . --output-folder=build --build=missing -o with_gui_client=True -o qt/*:with_md4c=False --settings build_type=Release -s compiler.cppstd=20
+      - name: Save Conan package cache
+        if: steps.conan-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.conan2
+          key: conan-windows-2022-${{ hashFiles('conanfile.py') }}-v1
       - name: Run cpplint
         run: |
           python cpplint.py --recursive --filter=-build/c++17,-whitespace/newline,-readability/braces --counting=total ./src/ ./tests/
