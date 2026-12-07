@@ -6,20 +6,13 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if (APPLE)
-  set(CMAKE_CXX_STANDARD 20)
-else ()
-  add_definitions(-DBOOST_ASIO_HAS_CO_AWAIT)
-  add_definitions(-DBOOST_ASIO_HAS_CO_SPAWN)
-  add_definitions(-DBOOST_ASIO_HAS_COROUTINES)
-  set(CMAKE_INCLUDE_CURRENT_DIR ON)
-  set(CMAKE_CXX_STANDARD 20)
-  set(CMAKE_CXX_STANDARD_REQUIRED ON)
-  if (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unused-command-line-argument")
-  endif ()
-endif ()
+if(NOT WIN32)
+  message(FATAL_ERROR "This fork supports Windows builds only")
+endif()
 
+add_definitions(-DBOOST_ASIO_HAS_CO_AWAIT)
+add_definitions(-DBOOST_ASIO_HAS_CO_SPAWN)
+add_definitions(-DBOOST_ASIO_HAS_COROUTINES)
 if(MSVC)
   add_compile_options("/bigobj")
   add_compile_options("/std:c++20")
@@ -37,10 +30,6 @@ endif()
 if (NOT FPTN_BUILD_ONLY_FPTN_LIB)
   set(FPTN_WITH_LIBIDN2 ON)
   add_compile_definitions(FPTN_WITH_LIBIDN2)
-endif()
-
-if (FPTN_OPENWRT)
-  add_compile_definitions(FPTN_OPENWRT)
 endif()
 
 # Global project definitions
@@ -95,13 +84,7 @@ include(depends/cmake/NtpClient.cmake)
 include(depends/cmake/CamouflageTLS.cmake)
 
 if (NOT FPTN_BUILD_ONLY_FPTN_LIB)
-    if (APPLE OR UNIX)
-        include(depends/cmake/FetchLibTunTap.cmake)
-    elseif (WIN32)
-        include(depends/cmake/FetchWintun.cmake)
-    else ()
-        message(FATAL_ERROR "Unsupported platform")
-    endif ()
+    include(depends/cmake/FetchWintun.cmake)
 endif ()
 
 # --- project ---
@@ -138,17 +121,7 @@ if (CLANG_TIDY_EXE)
         if (CLANG_TIDY_VERSION GREATER_EQUAL 20)
             message(STATUS "[CLANG-TIDY]  clang-tidy ${CLANG_TIDY_VERSION} accepted, enabling")
             set(CMAKE_CXX_CLANG_TIDY "${CLANG_TIDY_EXE};-extra-arg=-std=c++20")
-            if (APPLE)
-                execute_process(
-                        COMMAND xcrun clang -print-resource-dir
-                        OUTPUT_VARIABLE FPTN_CLANG_RESOURCE_DIR
-                        OUTPUT_STRIP_TRAILING_WHITESPACE)
-                get_filename_component(FPTN_CLANG_RESOURCE_MAJOR "${FPTN_CLANG_RESOURCE_DIR}" NAME)
-                if (FPTN_CLANG_RESOURCE_DIR AND FPTN_CLANG_RESOURCE_MAJOR STREQUAL CLANG_TIDY_VERSION)
-                    list(APPEND CMAKE_CXX_CLANG_TIDY
-                            "-extra-arg=-resource-dir=${FPTN_CLANG_RESOURCE_DIR}")
-                endif ()
-            endif ()
+
         else ()
             message(WARNING "[CLANG-TIDY]  clang-tidy version ${CLANG_TIDY_VERSION} is too old (<15), disabling")
         endif ()
@@ -165,88 +138,21 @@ include_directories(src/)
 # --- build ---
 add_subdirectory(src/fptn-protocol-lib)
 if (NOT FPTN_BUILD_ONLY_FPTN_LIB)
-    if (APPLE OR UNIX)
-        add_subdirectory(src/fptn-server)
-        add_subdirectory(src/fptn-passwd)
-    endif ()
     add_subdirectory(src/fptn-client)
-    if (FPTN_OPENWRT)
-        add_subdirectory(deploy/openwrt/fptn-tcp-probe)
-    endif ()
-    # --- install ---
     install(TARGETS fptn-client-cli DESTINATION bin)
-    if (APPLE OR UNIX)
-        install(TARGETS fptn-server DESTINATION bin)
-        install(TARGETS fptn-passwd DESTINATION bin)
-    endif ()
-    # --- packaging ---
-    if (CMAKE_SYSTEM_NAME STREQUAL "Linux") # deb
+    if ("${FPTN_BUILD_WITH_GUI_CLIENT}")
         add_custom_target(
-                build-deb
+                build-installer
                 WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                COMMAND ${CMAKE_COMMAND} -E echo "Building installer for Windows..."
                 COMMAND
-                bash -c
-                "${CMAKE_CURRENT_SOURCE_DIR}/deploy/linux/deb/create-client-cli-deb-package.sh ${CMAKE_BINARY_DIR}/src/fptn-client/fptn-client-cli ${FPTN_VERSION}; ${CMAKE_CURRENT_SOURCE_DIR}/deploy/linux/deb/create-server-deb-package.sh ${CMAKE_BINARY_DIR}/src/fptn-server/fptn-server ${CMAKE_BINARY_DIR}/src/fptn-passwd/fptn-passwd ${FPTN_VERSION}"
-                COMMENT "Building .deb package"
+                python ${CMAKE_CURRENT_SOURCE_DIR}/deploy/windows/create-installer.py --wintun-dll=${CMAKE_BINARY_DIR}/wintun/wintun.dll
+                --fptn-client=${CMAKE_BINARY_DIR}/src/fptn-client/Release/fptn-client-gui.exe
+                --fptn-client-cli=${CMAKE_BINARY_DIR}/src/fptn-client/Release/fptn-client-cli.exe --output-folder=${CMAKE_CURRENT_SOURCE_DIR}
+                --version=${FPTN_VERSION}
+                COMMENT "Building .exe installer"
                 VERBATIM)
-        if ("${FPTN_BUILD_WITH_GUI_CLIENT}")
-            add_custom_target(
-                    build-deb-gui
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                    COMMAND
-                    bash -c
-                    "${CMAKE_CURRENT_SOURCE_DIR}/deploy/linux/deb/create-client-gui-deb-package.sh ${CMAKE_BINARY_DIR}/src/fptn-client/fptn-client-gui ${CMAKE_CURRENT_SOURCE_DIR}/deploy/linux/deb/assets/FptnClient512x512.png ${FPTN_VERSION} ${CMAKE_CURRENT_SOURCE_DIR}/deploy/sni"
-                    COMMENT "Building .deb package"
-                    VERBATIM)
-        endif ()
-        if (FPTN_OPENWRT_ARCH) # openwrt
-            if (NOT FPTN_OPENWRT_VERSION)
-                set(FPTN_OPENWRT_VERSION "unknown")
-            endif ()
-            add_custom_target(
-                    build-openwrt-apk
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                    COMMAND
-                    bash -c
-                    "${CMAKE_CURRENT_SOURCE_DIR}/deploy/openwrt/data/apk/create-client-apk-package.sh ${CMAKE_BINARY_DIR}/src/fptn-client/fptn-client-cli ${FPTN_VERSION} ${FPTN_OPENWRT_ARCH} ${CMAKE_STRIP} ${FPTN_OPENWRT_VERSION} ${CMAKE_BINARY_DIR}/deploy/openwrt/fptn-tcp-probe/fptn-tcp-probe '${FPTN_CLIENT_DEFAULT_SPLIT_TUNNEL_DOMAINS}'"
-                    COMMENT "Building .apk package"
-                    VERBATIM)
-            add_custom_target(
-                    build-openwrt-ipk
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                    COMMAND
-                    bash -c
-                    "${CMAKE_CURRENT_SOURCE_DIR}/deploy/openwrt/data/ipk/create-client-ipk-package.sh ${CMAKE_BINARY_DIR}/src/fptn-client/fptn-client-cli ${FPTN_VERSION} ${FPTN_OPENWRT_ARCH} ${CMAKE_STRIP} ${FPTN_OPENWRT_VERSION} ${CMAKE_BINARY_DIR}/deploy/openwrt/fptn-tcp-probe/fptn-tcp-probe '${FPTN_CLIENT_DEFAULT_SPLIT_TUNNEL_DOMAINS}'"
-                    COMMENT "Building .ipk package"
-                    VERBATIM)
-        endif ()
-    elseif (CMAKE_SYSTEM_NAME STREQUAL "Darwin") # MacOS
-        if ("${FPTN_BUILD_WITH_GUI_CLIENT}")
-            add_custom_target(
-                    build-pkg
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                    COMMAND
-                    bash -c
-                    "python3 \"${CMAKE_CURRENT_SOURCE_DIR}/deploy/macos/create-pkg.py\" --fptn-client-cli=\"${CMAKE_BINARY_DIR}/src/fptn-client/fptn-client-cli\" --fptn-client-gui=\"${CMAKE_BINARY_DIR}/src/fptn-client/fptn-client-gui\" --version=\"${FPTN_VERSION}\""
-                    COMMENT "Building .dmg package"
-                    VERBATIM)
-        endif ()
-    elseif (WIN32)
-        if ("${FPTN_BUILD_WITH_GUI_CLIENT}")
-            add_custom_target(
-                    build-installer
-                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                    COMMAND ${CMAKE_COMMAND} -E echo "Building installer for Windows..."
-                    COMMAND
-                    python ${CMAKE_CURRENT_SOURCE_DIR}/deploy/windows/create-installer.py --wintun-dll=${CMAKE_BINARY_DIR}/wintun/wintun.dll
-                    --fptn-client=${CMAKE_BINARY_DIR}/src/fptn-client/Release/fptn-client-gui.exe
-                    --fptn-client-cli=${CMAKE_BINARY_DIR}/src/fptn-client/Release/fptn-client-cli.exe --output-folder=${CMAKE_CURRENT_SOURCE_DIR}
-                    --version=${FPTN_VERSION}
-                    COMMENT "Building .exe installer"
-                    VERBATIM)
-        endif ()
     endif ()
-    # --- tests ---
     enable_testing()
     add_subdirectory(tests)
 endif ()

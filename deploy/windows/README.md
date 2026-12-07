@@ -8,7 +8,7 @@
 
 ```bash
 
-pip install requests conan==2.15.1 numpy
+pip install requests conan==2.24.0 numpy
 pip install clang-tidy
 pip install clang-format
 pip install cmake-format
@@ -39,7 +39,7 @@ Download and install the [Windows SDK](https://go.microsoft.com/fwlink/?linkid=2
 1. Open Settings
 2. Search for 'Manage app execution alias'
 3. Turn Off the python aliases
-4. Run powershell as Admin and run 
+4. Run powershell as Admin and run
 
 ```
 Set-ExecutionPolicy Unrestricted
@@ -57,7 +57,7 @@ Download and install [PowerShell](https://github.com/PowerShell/PowerShell/relea
 download and install [NASM](https://labs.bilimedtech.com/nasm/windows-install/2.html#download-netwide-assembler-nasm) and add it system PATH
 
 
-### Add conanan 
+### Add conanan
 
 Need to add conan to global PATH, for example `C:\Users\user\AppData\Local\Programs\Python\Python313\Scripts`
 
@@ -66,7 +66,7 @@ Need to add conan to global PATH, for example `C:\Users\user\AppData\Local\Progr
 
 Install and need to add to global PATH https://cppcheck.sourceforge.io/
 
-### Restart computer 
+### Restart computer
 
 
 #### Github CI

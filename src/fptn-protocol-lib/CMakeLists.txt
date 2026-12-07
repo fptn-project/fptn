@@ -5,22 +5,10 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 include(../../depends/cmake/NtpClient.cmake)
 include(../../depends/cmake/CamouflageTLS.cmake)
 find_package(YaFF CONFIG REQUIRED)
-if (IOS)
-  find_library(SECURITY Security)
-  find_library(CFNETWORK CFNetwork)
-  find_library(SYSTEMCONFIGURATION SystemConfiguration)
-
-  add_compile_definitions(FPTN_USER_OS=\"iOS\")
-elseif(__ANDROID__ OR ANDROID)
-  add_compile_definitions(FPTN_USER_OS=\"Android\")
-elseif(APPLE)
-  add_compile_definitions(FPTN_USER_OS=\"MacOS\")
-elseif(WIN32)
+if(WIN32)
   add_compile_definitions(FPTN_USER_OS=\"Windows\")
-elseif(UNIX)
-  add_compile_definitions(FPTN_USER_OS=\"Linux\")
 else()
-  message(FATAL_ERROR "Unsupported platform")
+  message(FATAL_ERROR "This fork supports Windows builds only")
 endif()
 
 find_package(absl REQUIRED)
@@ -145,24 +133,6 @@ foreach(target "${PROJECT_NAME}_static")
     target_compile_options(${target} PRIVATE /wd4100 /wd4702) # disable warning C4100
   endif()
 
-  if(IOS)
-    set(IOS_LIBS "${SECURITY} ${CFNETWORK} ${SYSTEMCONFIGURATION} -framework Foundation z resolv")
-  else()
-    set(IOS_LIBS "")
-  endif()
-
-  if (IOS)
-    set_target_properties(${target}
-      PROPERTIES
-          CXX_STANDARD 20
-          CXX_STANDARD_REQUIRED ON
-          CXX_EXTENSIONS OFF
-          XCODE_ATTRIBUTE_ENABLE_BITCODE "NO"
-          XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "NO"
-          XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY ""
-    )
-  endif()
-
   target_include_directories(${target} INTERFACE ${CMAKE_CURRENT_BINARY_DIR} protobuf::protobuf)
   target_link_libraries(
     ${target}
@@ -185,7 +155,6 @@ foreach(target "${PROJECT_NAME}_static")
     ntp_client
     camouflage-tls
     ${LIBIDN2_LIB}
-    ${IOS_LIBS}
   )
 
   if (FPTN_WITH_MIMALLOC)

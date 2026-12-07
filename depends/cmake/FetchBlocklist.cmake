@@ -4,11 +4,7 @@ if(NOT EXISTS "${GZ}")
   set(WILDCARD_LIST
       "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/ultimate-onlydomains.txt")
 
-  if(FPTN_OPENWRT)
-    set(SOURCES "${HOSTS_LIST}")
-  else()
-    set(SOURCES "${WILDCARD_LIST}" "${HOSTS_LIST}")
-  endif()
+  set(SOURCES "${WILDCARD_LIST}" "${HOSTS_LIST}")
 
   set(MAX_ATTEMPTS 10)
   set(RETRY_DELAY 5)
