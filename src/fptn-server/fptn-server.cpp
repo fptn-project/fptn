@@ -98,7 +98,9 @@ int main(int argc, char* argv[]) {
     /* Init user manager */
     auto user_manager = std::make_shared<fptn::user::UserManager>(
         config->UserFile(), config->UseRemoteServerAuth(),
-        config->RemoteServerAuthHost(), config->RemoteServerAuthPort());
+        config->RemoteServerAuthHost(), config->RemoteServerAuthPort(),
+        config->ServersFile(), config->PremiumServersFile(),
+        config->CensoredZoneServersFile());
     /* Init NAT */
     auto nat_table = std::make_shared<fptn::nat::Table>(
         fptn::nat::Table::Config{.tun_ipv4 = config->TunInterfaceIPv4(),

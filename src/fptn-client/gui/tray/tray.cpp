@@ -275,6 +275,12 @@ TrayApp::TrayApp(const SettingsModelPtr& settings, QObject* parent)
   ping_update_timer_ = new QTimer(this);
   connect(ping_update_timer_, &QTimer::timeout, [this]() { UpdatePings(); });
   ping_update_timer_->start(1000);
+
+  // Update servers every 30 minutes
+  servers_update_timer_ = new QTimer(this);
+  connect(
+      servers_update_timer_, &QTimer::timeout, [this]() { UpdateServers(); });
+  servers_update_timer_->start(30 * 60 * 1000);
 }
 
 void TrayApp::CheckForUpdatesAsync() {
@@ -647,6 +653,36 @@ void TrayApp::handleConnected() {
     connection_state_ = ConnectionState::Connected;
   }
   UpdateTrayMenu();
+  UpdateServers();
+}
+
+void TrayApp::UpdateServers() {
+  fptn::vpn::VpnClientPtr vpn_client;
+  fptn::utils::speed_estimator::ServerInfo server;
+  {
+    const std::unique_lock<std::mutex> lock(mutex_);  // mutex
+
+    if (connection_state_ != ConnectionState::Connected || !vpn_client_) {
+      return;
+    }
+    vpn_client = vpn_client_;
+    server = selected_server_;
+  }
+  (void)QtConcurrent::run([this, vpn_client, server]() {
+    const auto service_name = QString::fromStdString(server.service_name);
+    const auto servers = QString::fromStdString(
+        vpn_client->GetServers(server.username, server.password));
+    if (servers.isEmpty()) {
+      return;
+    }
+    QMetaObject::invokeMethod(
+        this,
+        [this, service_name, servers]() {
+          settings_->UpdateServers(service_name, servers);
+          UpdateTrayMenu();
+        },
+        Qt::QueuedConnection);
+  });
 }
 
 void TrayApp::handleDisconnecting() {
@@ -958,7 +994,8 @@ bool TrayApp::startVpn(QString& err_msg) {
 
   auto http_client = std::make_unique<fptn::vpn::http::Client>(
       fptn::protocol::https::ConnectionConfig{
-          .common ={
+          .common =
+              {
                   .server_ip = server_ip,
                   .server_port =
                       static_cast<std::uint16_t>(selected_server_.port),

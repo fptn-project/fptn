@@ -623,6 +623,35 @@ ServiceConfig SettingsModel::ParseToken(const QString& token) {
   return service;
 }
 
+void SettingsModel::UpdateServers(
+    const QString& service_name, const QString& servers_json) {
+  try {
+    const QJsonObject json_object =
+        QJsonDocument::fromJson(servers_json.toUtf8()).object();
+    const auto servers = ParseServers(json_object["servers"].toArray());
+    const auto censored_zone_servers =
+        ParseServers(json_object["censored_zone_servers"].toArray());
+    if (servers.isEmpty()) {
+      return;
+    }
+    {
+      const std::unique_lock<std::mutex> lock(mutex_);  // mutex
+
+      const int index = GetExistServiceIndex(service_name);
+      if (index < 0) {
+        return;
+      }
+      services_[index].servers = servers;
+      services_[index].censored_zone_servers = censored_zone_servers;
+      services_[index].token_updated_at =
+          QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm");
+    }
+    Save();
+  } catch (const std::exception& ex) {
+    SPDLOG_WARN("Failed to update servers: {}", ex.what());
+  }
+}
+
 QString SettingsModel::UsingNetworkInterface() const {
   return network_interface_;
 }

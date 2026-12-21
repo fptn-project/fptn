@@ -16,6 +16,7 @@ Distributed under the MIT License (https://opensource.org/licenses/MIT)
 #include <sstream>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 
 #include <openssl/evp.h>  // NOLINT(build/include_order)
@@ -100,6 +101,14 @@ class CommonUserManager final {
     }
     return 0;
   }
+  bool IsPremium(const std::string& username) {
+    const std::scoped_lock lock(mutex_);  // mutex
+
+    ReloadIfChanged();
+
+    return premium_users_.contains(username);
+  }
+
   int GetUserBandwidth(const std::string& username) const {
     const std::scoped_lock lock(mutex_);  // mutex
 
@@ -125,6 +134,7 @@ class CommonUserManager final {
 
   void LoadUsers() {
     users_.clear();
+    premium_users_.clear();
 
     std::ifstream file(file_path_);
     if (file.is_open()) {
@@ -133,10 +143,14 @@ class CommonUserManager final {
         std::string username;
         std::string passwordHash;
         int bandwidth;
+        int is_premium = 0;
 
         std::istringstream iss(line);
         if (iss >> username >> passwordHash >> bandwidth) {
           users_[username] = {passwordHash, bandwidth};
+          if (iss >> is_premium && is_premium == 1) {
+            premium_users_.insert(username);
+          }
         } else {
           std::cerr << "Skipping invalid line: " << line << std::endl;
         }
@@ -226,6 +240,7 @@ class CommonUserManager final {
 
  private:
   std::unordered_map<std::string, std::pair<std::string, int>> users_;
+  std::unordered_set<std::string> premium_users_;
   mutable std::mutex mutex_;
   std::string file_path_;
   std::filesystem::file_time_type last_write_time_{};

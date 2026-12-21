@@ -74,6 +74,7 @@ class TrayApp : public QWidget {
  protected:
   void UpdateTrayMenu();
   void UpdatePings();
+  void UpdateServers();
   void OpenWebBrowser(const std::string& url);
 
  protected:
@@ -123,6 +124,7 @@ class TrayApp : public QWidget {
   std::atomic<bool> connecting_in_progress_{false};
 
   QTimer* ping_update_timer_{nullptr};
+  QTimer* servers_update_timer_{nullptr};
 
   std::atomic<bool> cancel_connecting_{false};
 };
