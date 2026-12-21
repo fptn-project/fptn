@@ -187,6 +187,23 @@ std::pair<IPv4Address, IPv6Address> ConnectionManager::GetDns() {
   return {dns_ipv4_, dns_ipv6_};
 }
 
+std::string ConnectionManager::GetServers(
+    const std::string& username, const std::string& password) {
+  const std::string request = fmt::format(
+      R"({{ "username": "{}", "password": "{}" }})", username, password);
+
+  const std::string ip = config_.common.server_ip.ToString();
+  ApiClient cli(ip, config_.common.server_port, config_.common.sni,
+      config_.common.md5_fingerprint, config_.common.censorship_strategy);
+
+  const auto resp = cli.Post("/api/v1/servers", request, "application/json");
+  if (resp.code == 200) {
+    return resp.body;
+  }
+  SPDLOG_ERROR("GetServers failed code: {} msg: {}", resp.code, resp.errmsg);
+  return "";
+}
+
 bool ConnectionManager::Start() {
   Stop();
   running_ = true;

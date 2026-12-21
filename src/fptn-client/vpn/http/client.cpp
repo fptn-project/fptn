@@ -32,6 +32,11 @@ std::pair<IPv4Address, IPv6Address> Client::GetDns() {
   return manager_.GetDns();
 }
 
+std::string Client::GetServers(
+    const std::string& username, const std::string& password) {
+  return manager_.GetServers(username, password);
+}
+
 void Client::SetRecvBatchIPPacketCallback(
     const NewBatchIPPacketCallback& callback) noexcept {
   manager_.SetRecvBatchIPPacketCallback(callback);

@@ -155,8 +155,7 @@ class SettingsModel : public QObject {
       "SNI-REALITY-SAFARI-26-4";
 
   static constexpr const char* kConnectionStrategyRolling = "rolling-tunnel";
-  static constexpr const char* kConnectionStrategyDual =
-      "dual-rolling-tunnel";
+  static constexpr const char* kConnectionStrategyDual = "dual-rolling-tunnel";
   static constexpr const char* kConnectionStrategyTriple =
       "triple-rolling-tunnel";
   static constexpr const char* kConnectionStrategyBrowserMimicry =
@@ -193,6 +192,7 @@ class SettingsModel : public QObject {
   void RemoveServer(int index);
   int GetExistServiceIndex(const QString& name) const;
   ServiceConfig ParseToken(const QString& token);
+  void UpdateServers(const QString& service_name, const QString& servers_json);
   void Clear();
 
   QString LanguageName() const;

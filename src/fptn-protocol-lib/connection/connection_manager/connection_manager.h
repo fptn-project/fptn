@@ -42,6 +42,9 @@ class ConnectionManager final {
 
   std::pair<IPv4Address, IPv6Address> GetDns();
 
+  std::string GetServers(
+      const std::string& username, const std::string& password);
+
   bool Start();
   bool Stop();
   bool Send(fptn::common::network::IPPacketPtr packet) const;

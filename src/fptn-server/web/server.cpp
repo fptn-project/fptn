@@ -72,6 +72,9 @@ Server::Server(std::uint16_t port,
   listener_->AddApiHandle(fptn::common::api::kApiLoginUrl, "POST",
       // NOLINTNEXTLINE(modernize-avoid-bind)
       std::bind(&Server::HandleApiLogin, this, _1, _2));
+  listener_->AddApiHandle(fptn::common::api::kApiServersUrl, "POST",
+      // NOLINTNEXTLINE(modernize-avoid-bind)
+      std::bind(&Server::HandleApiServers, this, _1, _2));
   listener_->AddApiHandle(fptn::common::api::kApiTestFileBinUrl, "GET",
       // NOLINTNEXTLINE(modernize-avoid-bind)
       std::bind(&Server::HandleApiTestFile, this, _1, _2));
@@ -250,6 +253,25 @@ boost::asio::awaitable<int> Server::HandleApiMetrics(
   resp.set(boost::beast::http::field::content_type, "text/html; charset=utf-8");
   resp.body() = prometheus_->Collect();
   co_return 200;
+}
+
+// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+boost::asio::awaitable<int> Server::HandleApiServers(
+    const http::request& req, http::response& resp) {
+  std::string username;
+  std::string password;
+  try {
+    const auto request = nlohmann::json::parse(req.body());
+    username = request.at("username").get<std::string>();
+    password = request.at("password").get<std::string>();
+  } catch (const nlohmann::json::exception& e) {
+    SPDLOG_ERROR("HTTP JSON SERVERS ERROR: {}", e.what());
+    resp.body() = R"({"status": "error", "message": "Invalid JSON format."})";
+    co_return 400;
+  }
+  const auto servers = co_await user_manager_->ServersAsync(username, password);
+  resp.body() = servers.body;
+  co_return servers.code;
 }
 
 // NOLINTNEXTLINE(readability-convert-member-functions-to-static)

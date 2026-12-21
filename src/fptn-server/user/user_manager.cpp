@@ -6,6 +6,7 @@ Distributed under the MIT License (https://opensource.org/licenses/MIT)
 
 #include "user/user_manager.h"
 
+#include <fstream>
 #include <memory>
 #include <string>
 #include <utility>
@@ -20,13 +21,27 @@ Distributed under the MIT License (https://opensource.org/licenses/MIT)
 using fptn::user::LoginStatus;
 using fptn::user::UserManager;
 
+namespace {
+nlohmann::json LoadServers(const std::string& path) {
+  std::ifstream file(path);
+  auto servers = nlohmann::json::parse(file, nullptr, false);
+  return servers.is_array() ? servers : nlohmann::json::array();
+}
+}  // namespace
+
 UserManager::UserManager(const std::string& userfile,
     bool use_remote_server,
     std::string remote_server_ip,
-    int remote_server_port)
+    int remote_server_port,
+    std::string servers_file,
+    std::string premium_servers_file,
+    std::string censored_zone_servers_file)
     : use_remote_server_(use_remote_server),
       remote_server_ip_(std::move(remote_server_ip)),
-      remote_server_port_(remote_server_port) {
+      remote_server_port_(remote_server_port),
+      servers_file_(std::move(servers_file)),
+      premium_servers_file_(std::move(premium_servers_file)),
+      censored_zone_servers_file_(std::move(censored_zone_servers_file)) {
   if (use_remote_server_) {
     // remote user list
     http_api_client_ =
@@ -120,4 +135,36 @@ bool UserManager::Login(const std::string& username,
     return true;
   }
   return false;
+}
+
+boost::asio::awaitable<fptn::protocol::https::Response>
+UserManager::ServersAsync(
+    const std::string& username, const std::string& password) const {
+  if (use_remote_server_) {
+    const std::string request = fmt::format(
+        R"({{ "username": "{}", "password": "{}" }})", username, password);
+    const auto resp = co_await http_api_client_->AsyncPost(
+        common::api::kApiServersUrl, request, "application/json");
+    if (resp.code == 200 || resp.code == 401) {
+      co_return resp;
+    }
+    SPDLOG_INFO("ServersAsync: request failed. Code: {} Msg: {}", resp.code,
+        resp.errmsg);
+    co_return fptn::protocol::https::Response{"", 503, resp.errmsg};
+  }
+  if (!common_manager_->Authenticate(username, password)) {
+    SPDLOG_WARN("Wrong password for user: \"{}\" ", username);
+    co_return fptn::protocol::https::Response{"", 401, ""};
+  }
+  auto servers = LoadServers(servers_file_);
+  if (common_manager_->IsPremium(username)) {
+    auto premium = LoadServers(premium_servers_file_);
+    premium.insert(premium.end(), servers.begin(), servers.end());
+    servers = std::move(premium);
+  }
+  co_return fptn::protocol::https::Response{
+      nlohmann::json{{"servers", servers},
+          {"censored_zone_servers", LoadServers(censored_zone_servers_file_)}}
+          .dump(),
+      200, ""};
 }

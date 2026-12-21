@@ -63,6 +63,8 @@ class Server final {
       const http::request& req, http::response& resp);
   boost::asio::awaitable<int> HandleApiMetrics(
       const http::request& req, http::response& resp);
+  boost::asio::awaitable<int> HandleApiServers(
+      const http::request& req, http::response& resp);
   boost::asio::awaitable<int> HandleApiTestFile(
       const http::request& req, http::response& resp);
 

@@ -42,7 +42,10 @@ class UserManager {
   explicit UserManager(const std::string& userfile,
       bool use_remote_server,
       std::string remote_server_ip,
-      int remote_server_port);
+      int remote_server_port,
+      std::string servers_file,
+      std::string premium_servers_file,
+      std::string censored_zone_servers_file);
 
   /**
    * @brief Authenticates the user and retrieves the bandwidth limit.
@@ -65,6 +68,14 @@ class UserManager {
       const std::string& password,
       int& bandwidth_bit) const;
 
+  /**
+   * @brief Authenticates the user and returns the server list as JSON.
+   *
+   * If the remote server is enabled, the request is forwarded to it.
+   */
+  boost::asio::awaitable<fptn::protocol::https::Response> ServersAsync(
+      const std::string& username, const std::string& password) const;
+
  private:
   /// Indicates whether to use remote server authentication.
   const bool use_remote_server_;
@@ -74,6 +85,11 @@ class UserManager {
 
   /// Port number of the remote authentication server.
   const int remote_server_port_;
+
+  /// Server list files (fptn-admin format).
+  const std::string servers_file_;
+  const std::string premium_servers_file_;
+  const std::string censored_zone_servers_file_;
 
   /// HTTP client for sending requests to the remote authentication server.
   fptn::protocol::https::HttpsClientPtr http_api_client_;

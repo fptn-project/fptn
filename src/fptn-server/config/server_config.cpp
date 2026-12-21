@@ -128,6 +128,28 @@ ServerConfig::ServerConfig(int argc, char* argv[])
       .action([](const std::string& v) -> std::string {
         return v.empty() ? "/etc/fptn/users.list" : v;
       });
+  args_.add_argument("--servers-file")
+      .help("Path to servers file (default: /etc/fptn/servers.json)")
+      .default_value("/etc/fptn/servers.json")
+      .action([](const std::string& v) -> std::string {
+        return v.empty() ? "/etc/fptn/servers.json" : v;
+      });
+  args_.add_argument("--premium-servers-file")
+      .help(
+          "Path to premium servers file "
+          "(default: /etc/fptn/premium_servers.json)")
+      .default_value("/etc/fptn/premium_servers.json")
+      .action([](const std::string& v) -> std::string {
+        return v.empty() ? "/etc/fptn/premium_servers.json" : v;
+      });
+  args_.add_argument("--censored-zone-servers-file")
+      .help(
+          "Path to censored zone servers file "
+          "(default: /etc/fptn/servers_censored_zone.json)")
+      .default_value("/etc/fptn/servers_censored_zone.json")
+      .action([](const std::string& v) -> std::string {
+        return v.empty() ? "/etc/fptn/servers_censored_zone.json" : v;
+      });
   // Packet filters
   args_.add_argument("--enable-domain-blacklist-filter")
       .help(
@@ -317,6 +339,18 @@ std::uint32_t ServerConfig::TunInterfaceNetworkIPv6Mask() const {
 
 std::string ServerConfig::UserFile() const {
   return args_.get<std::string>("--userfile");
+}
+
+std::string ServerConfig::ServersFile() const {
+  return args_.get<std::string>("--servers-file");
+}
+
+std::string ServerConfig::PremiumServersFile() const {
+  return args_.get<std::string>("--premium-servers-file");
+}
+
+std::string ServerConfig::CensoredZoneServersFile() const {
+  return args_.get<std::string>("--censored-zone-servers-file");
 }
 
 bool ServerConfig::EnableAdsFilter() const {

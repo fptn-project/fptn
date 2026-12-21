@@ -42,6 +42,9 @@ class ServerConfig {
   [[nodiscard]] std::uint32_t TunInterfaceNetworkIPv6Mask() const;
 
   [[nodiscard]] std::string UserFile() const;
+  [[nodiscard]] std::string ServersFile() const;
+  [[nodiscard]] std::string PremiumServersFile() const;
+  [[nodiscard]] std::string CensoredZoneServersFile() const;
   [[nodiscard]] bool EnableAdsFilter() const;
   [[nodiscard]] std::vector<std::string> AdsBlocklistUrls() const;
   [[nodiscard]] std::string DataDir() const;

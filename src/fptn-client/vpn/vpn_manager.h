@@ -49,6 +49,8 @@ class VpnManager final {
   bool IsReconnecting() const;
   int ReconnectAttempt() const;
   int MaxReconnectAttempts() const;
+  std::string GetServers(
+      const std::string& username, const std::string& password);
   [[nodiscard]] std::string GetInterfaceName() const;
 
  protected:

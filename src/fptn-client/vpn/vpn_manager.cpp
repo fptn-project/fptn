@@ -67,6 +67,11 @@ int VpnManager::ReconnectAttempt() const { return reconnect_attempt_; }
 // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 int VpnManager::MaxReconnectAttempts() const { return kMaxFullRestarts_; }
 
+std::string VpnManager::GetServers(
+    const std::string& username, const std::string& password) {
+  return config_.http_client->GetServers(username, password);
+}
+
 bool VpnManager::Start() {
   if (running_) {
     return false;
