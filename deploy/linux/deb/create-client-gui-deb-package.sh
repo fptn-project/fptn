@@ -54,62 +54,65 @@ cat <<EOL > "$CLIENT_TMP_DIR/usr/bin/fptn-client"
 #!/usr/bin/env bash
 
 export FPTN_QT_DIR="/opt/fptn/qt6"
-export QT_PLUGIN_PATH="\$FPTN_QT_DIR/plugins"
-export QT_QPA_PLATFORM_PLUGIN_PATH="\$FPTN_QT_DIR/plugins/platforms"
-export LD_LIBRARY_PATH="\$FPTN_QT_DIR:\$QT_QPA_PLATFORM_PLUGIN_PATH"
+export QT_PLUGIN_PATH="$FPTN_QT_DIR/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$FPTN_QT_DIR/plugins/platforms"
+export LD_LIBRARY_PATH="$FPTN_QT_DIR:$QT_QPA_PLATFORM_PLUGIN_PATH"
 
 cleanup_dns() {
     echo "Cleaning up DNS settings..."
-    resolvectl revert tun0
+    resolvectl revert tun0 2>/dev/null || true
 }
 
 notify_error() {
-    local message="\$1"
-    notify-send -u critical "Error in Script" "\$message" || echo "D'oh"
+    local message="$1"
+    notify-send -u critical "Error in Script" "$message" || echo "D'oh"
 }
 
 declare -a VARS
 VARS+=(
-    "QT_PLUGIN_PATH=\$QT_PLUGIN_PATH"
-    "QT_QPA_PLATFORM_PLUGIN_PATH=\$QT_QPA_PLATFORM_PLUGIN_PATH"
-    "LD_LIBRARY_PATH=\$LD_LIBRARY_PATH"
+    "DISPLAY=$DISPLAY"
+    "XAUTHORITY=$XAUTHORITY"
+    "WAYLAND_DISPLAY=$WAYLAND_DISPLAY"
+    "XDG_SESSION_TYPE=$XDG_SESSION_TYPE"
+    "FONTCONFIG_PATH=/etc/fonts"
+    "FONTCONFIG_FILE=/etc/fonts/fonts.conf"
 )
-for VAR in \$(env | sed 's/=/\t/g' | awk '{ print \$1 }' | tr '\n' ' '); do
-    if [[ ! " \${VARS[@]} " =~ " \$VAR=" ]]; then
-        VARS+=("\$VAR=\${!VAR}")
-    fi
-done
 
 PROCESS_NAME="fptn-client-gui"
-PID=\$(pgrep "\$PROCESS_NAME")
-if [ -n "\$PID" ]; then
+PID=$(pgrep "$PROCESS_NAME")
+if [ -n "$PID" ]; then
     cleanup_dns || echo "Failed to clean dns"
 
-    echo "Process \$PROCESS_NAME found with PID \$PID. Attempting to kill it."
-    kill "\$PID" || echo "Failed to stop"
+    echo "Process $PROCESS_NAME found with PID $PID. Attempting to kill it."
+    kill "$PID" || echo "Failed to stop"
     sleep 5
 
-    PID=\$(pgrep "\$PROCESS_NAME")
-    if [ -n "\$PID" ]; then
-        echo "Process \$PROCESS_NAME still running. Force killing it."
-        pkill -9 "\$PROCESS_NAME" || echo "Failed to kill"
+    PID=$(pgrep "$PROCESS_NAME")
+    if [ -n "$PID" ]; then
+        echo "Process $PROCESS_NAME still running. Force killing it."
+        pkill -9 "$PROCESS_NAME" || echo "Failed to kill"
     else
-        echo "Process \$PROCESS_NAME successfully terminated."
+        echo "Process $PROCESS_NAME successfully terminated."
     fi
 else
-    echo "Process \$PROCESS_NAME not found."
+    echo "Process $PROCESS_NAME not found."
 fi
 
-TUN_INTERFACE=\$(ip link show | grep -o 'tun0')
-if [ -n "\$TUN_INTERFACE" ]; then
-    notify_error "TUN interface \$TUN_INTERFACE found. Disabling another VPN."
+TUN_INTERFACE=$(ip link show | grep -o 'tun0')
+if [ -n "$TUN_INTERFACE" ]; then
+    notify_error "TUN interface $TUN_INTERFACE found. Disabling another VPN."
 else
     echo "No TUN interface found."
 fi
 
-chattr -i /etc/resolv.conf
 trap cleanup_dns EXIT
-exec pkexec env -u PKEXEC_UID "SUDO_USER=\$USER" "SUDO_UID=\$(id -u)" "SUDO_GID=\$(id -g)" "\${VARS[@]}" "/bin/sh" -c "/opt/fptn/fptn-client-gui \"\$@\"; [ -x /usr/sbin/fptn-resolv-heal ] && /usr/sbin/fptn-resolv-heal" "\$@"
+
+exec pkexec env -u PKEXEC_UID \
+    "SUDO_USER=$USER" \
+    "SUDO_UID=$(id -u)" \
+    "SUDO_GID=$(id -g)" \
+    "${VARS[@]}" \
+    "/bin/sh" -c "cd /opt/fptn && export LD_LIBRARY_PATH=\"$LD_LIBRARY_PATH\" QT_PLUGIN_PATH=\"$QT_PLUGIN_PATH\" QT_QPA_PLATFORM_PLUGIN_PATH=\"$QT_QPA_PLATFORM_PLUGIN_PATH\"; chattr -i /etc/resolv.conf 2>/dev/null; /opt/fptn/fptn-client-gui \"\$@\"; chown -R \"$USER:$USER\" \"$HOME/.config/fptn-client-gui\" 2>/dev/null; [ -x /usr/sbin/fptn-resolv-heal ] && /usr/sbin/fptn-resolv-heal" -- "$@"
 
 EOL
 chmod 755 "$CLIENT_TMP_DIR/usr/bin/fptn-client"
