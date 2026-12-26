@@ -1,0 +1,97 @@
+name: Build FPTN native library
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - name: Get sources (same version as the app)
+        uses: actions/checkout@v4
+        with:
+          repository: fptn-project/FptnClient-Android
+          ref: 1.3.28.0
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.conan2/p
+          key: conan-arm64-1.3.28.0-fp1
+
+      - name: Install tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y clang
+          pip install conan numpy
+          conan profile detect -f
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.1.13356709"
+
+      - name: Add my browser fingerprint (replaces Yandex 24)
+        run: |
+          curl -sSL -o /tmp/ctls.zip https://github.com/fptn-project/camouflage-tls/archive/refs/heads/main.zip
+          cd /tmp && unzip -q ctls.zip
+          cat > /tmp/genfp.py <<'PY'
+          TPL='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'
+          import base64,zlib,sys
+          raw=zlib.decompress(base64.b64decode(TPL)); T=[]; i=0
+          while i<len(raw):
+              n=int.from_bytes(raw[i:i+2],'big'); T.append(raw[i+2:i+2+n]); i+=2+n
+          def set_sni(b,name):
+              j=43; j+=1+b[j]; j+=2+int.from_bytes(b[j:j+2],'big'); j+=1+b[j]; lp=j; j+=2
+              while int.from_bytes(b[j:j+2],'big')!=0: j+=4+int.from_bytes(b[j+2:j+4],'big')
+              l=int.from_bytes(b[j+2:j+4],'big'); new=(len(name)+3).to_bytes(2,'big')+b'\0'+len(name).to_bytes(2,'big')+name
+              d=len(new)-l; o=bytearray(b[:j+2]+len(new).to_bytes(2,'big')+new+b[j+4+l:])
+              for pos,n in ((3,2),(6,3),(lp,2)): o[pos:pos+n]=(int.from_bytes(o[pos:pos+n],'big')+d).to_bytes(n,'big')
+              return bytes(o)
+          h=lambda x:','.join('0x%02x'%c for c in x)
+          ID='Yandex_24_12_0_1772'; F='yandex_24_12_0_1772'
+          out=['#include "%s.hpp"\n#include "camouflage/tls/types.hpp"\nnamespace camouflage::tls {\nconst HandshakeData kBrowser%s = {.entry_count = 61, .entries = {'%(F,ID)]
+          for L in range(4,65):
+              name=(b't.me' if L==4 else b't'+b'a'*(L-4)+b'.me')
+              out.append('{.sni_length = %d, .record_count = %d, .records = {'%(L,len(T)))
+              for t in T:
+                  p=set_sni(t,name); assert len(p)<=2048
+                  sid=p[44:44+p[43]]; rnd=p[11:43]; assert len(sid)==32
+                  out.append('{.sni = {%s,0}, .session_id = {%s}, .random = {%s}, .handshake_packet = {%s}, .handshake_packet_size = %d},'%(h(name),h(sid),h(rnd),h(p),len(p)))
+              out.append('}},')
+          out.append('}};\n}  // namespace camouflage::tls\n')
+          open(sys.argv[1],'w').write('\n'.join(out))
+          PY
+          python3 /tmp/genfp.py /tmp/camouflage-tls-main/src/browsers/yandex_browser/versions/yandex_24_12_0_1772/yandex_24_12_0_1772.cpp
+          zip -qr /tmp/ctls-fp1.zip camouflage-tls-main
+          CM="$GITHUB_WORKSPACE/app/src/main/cpp/libs/fptn/depends/cmake/CamouflageTLS.cmake"
+          sed -i 's#URL https://github.com/fptn-project/camouflage-tls/archive/refs/heads/main.zip#URL /tmp/ctls-fp1.zip#' "$CM"
+          grep -q ctls-fp1 "$CM"
+
+      - name: Build only arm64
+        run: |
+          sed -i 's/"arm64-v8a", "armeabi-v7a", "x86_64"/"arm64-v8a"/g' app/build.gradle.kts
+          sed -i 's/listOf("armv8", "armv7", "x86_64")/listOf("armv8")/' app/build.gradle.kts
+          sed -i 's/listOf("Debug", "Release", "RelWithDebInfo")/listOf("Release", "RelWithDebInfo")/' app/build.gradle.kts
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew :app:conanInstall
+          ./gradlew :app:externalNativeBuildFossRelease
+
+      - name: Collect library
+        run: |
+          mkdir out
+          SO=$(find app/build/intermediates -name libfptn_native_lib.so -path '*arm64-v8a*' | head -n 1)
+          test -n "$SO"
+          "$ANDROID_HOME/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" --strip-unneeded "$SO" -o out/libfptn_native_lib.so
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libfptn-arm64-fp1
+          path: out/libfptn_native_lib.so
